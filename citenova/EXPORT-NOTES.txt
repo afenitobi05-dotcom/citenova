@@ -1,0 +1,7 @@
+CiteNova AppDeploy project
+App ID: citenova-5xnqn5
+Source snapshot: v1 / 1797928497251
+Public deployment: https://citenova-5xnqn5.v2.appdeploy.ai/
+
+This archive intentionally does not pretend to be a complete site export.
+See README.md for the exact limitation and the complete-source retrieval note.
