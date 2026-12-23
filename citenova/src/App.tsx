@@ -125,23 +125,25 @@ const PROCESS = [
   { step: '05', title: 'Track Impact', body: 'Citations, downloads and coverage are tracked and reported, so your next paper starts from evidence.' },
 ];
 
-const TESTIMONIALS = [
+/* No invented testimonials. The old quotes were not from real clients, so they
+   are gone. These are the real people, and the real public review profile. */
+const TEAM = [
   {
-    quote: 'CITENOVA found that eleven of our references pointed to the wrong DOI. The audit saved the submission and taught our lab a habit we still keep.',
-    name: 'Dr. Anika Rehman',
-    role: 'Principal Investigator, Materials Science',
+    name: 'Allen Thursthorn',
+    role: 'Chief Executive',
+    note: 'Leads CITENOVA. Message him directly on WhatsApp for any question about a project.',
   },
-  {
-    quote: 'The citation analysis was direct and unflattering in the right places. No promises, no vanity metrics — just evidence and a plan we could follow.',
-    name: 'Prof. Tomás Herrera',
-    role: 'Head of Department, Public Health',
-  },
-  {
-    quote: 'They refused to add an author who had not contributed. That is exactly why we trust the collaboration programme.',
-    name: 'Dr. Samuel Adeyemi',
-    role: 'Senior Lecturer, Economics',
-  },
+  { name: 'Pearl', role: 'CITENOVA team', note: 'Part of the team that plans and delivers client work.' },
+  { name: 'Cxprt', role: 'CITENOVA team', note: 'Part of the team that plans and delivers client work.' },
+  { name: 'Afenit (Afeni Tobi)', role: 'CITENOVA team', note: 'Handles our public Fiverr profile and client orders.' },
 ];
+
+const REVIEWS = {
+  fiverr:
+    'https://www.fiverr.com/afenit/write-and-publish-esearch-article-in-google-scholar-scopus-jounals',
+  whatsapp: 'https://wa.me/447479811823',
+  phone: '+44 7479 11823',
+};
 
 const VALUES = [
   { title: 'Integrity first', body: 'No guaranteed citations, no fabricated references, no gift authorship. Ever. Our work is auditable and follows COPE guidance.' },
@@ -593,32 +595,47 @@ function Collaboration() {
   );
 }
 
-function Testimonials() {
+function Team() {
   return (
     <section className="section section--soft" id="testimonials">
       <header className="section__head">
-        <p className="eyebrow">Verified feedback</p>
+        <p className="eyebrow">Our team</p>
         <h2 className="display">
-          What researchers
+          The people
           <br />
-          <span className="italic">tell us</span>
+          <span className="italic">behind the work</span>
         </h2>
       </header>
       <div className="quotes">
-        {TESTIMONIALS.map((t) => (
-          <blockquote className="quote" key={t.name}>
-            <p>“{t.quote}”</p>
+        {TEAM.map((t) => (
+          <article className="quote" key={t.name}>
+            <p>{t.note}</p>
             <footer>
               <span className="quote__avatar" aria-hidden="true">
-                {t.name.split(' ').slice(-1)[0][0]}
+                {t.name[0]}
               </span>
               <span>
                 <strong>{t.name}</strong>
                 <small>{t.role}</small>
               </span>
             </footer>
-          </blockquote>
+          </article>
         ))}
+      </div>
+      <div className="team__contact">
+        <p>
+          <strong>Real reviews, not written by us.</strong> The quotes that were on this page were not from real
+          clients, so we removed them. You can read our public client reviews on Fiverr. To speak to a person, message
+          our chief executive, Allen Thursthorn, on WhatsApp: {REVIEWS.phone}.
+        </p>
+        <div className="team__actions">
+          <a className="btn btn--accent btn--sm" href={REVIEWS.fiverr} target="_blank" rel="noreferrer noopener">
+            Fiverr reviews <Arrow />
+          </a>
+          <a className="btn btn--ghost btn--sm" href={REVIEWS.whatsapp} target="_blank" rel="noreferrer noopener">
+            WhatsApp
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -827,7 +844,7 @@ export default function App() {
         <Integrity />
         <Process />
         <Collaboration />
-        <Testimonials />
+        <Team />
         <Contact />
       </main>
       <Footer />

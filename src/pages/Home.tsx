@@ -3,14 +3,14 @@ import { motion } from 'motion/react'
 import { Link } from 'react-router'
 
 import { ArrowLink, Badge, Photo, Reveal, Stat, Title } from '../components/Bits'
-import { ButtonLink } from '../components/Button'
+import { ButtonLink, buttonClass } from '../components/Button'
 import { Card } from '../components/Card'
-import { Marquee, TestimonialSlider } from '../components/Content'
+import { Marquee } from '../components/Content'
 import { ContactForm } from '../components/ContactForm'
 import { Nav } from '../components/Nav'
 import { PublicationCover } from '../components/PublicationCover'
 import { ServiceRow } from '../components/ServiceRow'
-import { ABOUT, COLLABORATION, HOME, PARTNERS, PROCESS, SERVICES, SITE, TESTIMONIALS, faqHighlights } from '../data'
+import { ABOUT, COLLABORATION, HOME, PARTNERS, PROCESS, REVIEWS, SERVICES, SITE, TEAM, faqHighlights } from '../data'
 import { useSite, shortDate } from '../lib/store'
 import { useDocumentTitle } from '../lib/storage'
 
@@ -305,20 +305,40 @@ function Testimony() {
       <Card className="flex flex-col justify-between gap-8 p-6 sm:p-8">
         <Title id="testimony-title" lines={HOME.testimonyTitle} align="left" />
         <div className="grid gap-6">
-          <p className="max-w-[18rem] text-[15px] text-muted">
-            Every testimonial comes from a completed, verified mandate. Client names and institutions are published with permission.
+          <p className="max-w-[22rem] text-[15px] text-muted">
+            We do not write our own reviews. The testimonials that used to sit here were not from real clients, so we
+            removed them. Read our public client reviews on Fiverr, or message the chief executive on WhatsApp.
           </p>
           <div className="flex flex-wrap gap-2">
-            {['Citation audits', 'Tracking', 'Collaboration'].map((t) => (
-              <Badge key={t} tone="neutral">
-                {t}
-              </Badge>
-            ))}
+            <a
+              className={buttonClass('accent', 'sm')}
+              href={REVIEWS.fiverr}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Fiverr reviews <ArrowUpRight className="size-4" aria-hidden />
+            </a>
+            <a
+              className={buttonClass('outline', 'sm')}
+              href={REVIEWS.whatsapp}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              WhatsApp {REVIEWS.phone}
+            </a>
           </div>
         </div>
       </Card>
       <Card tone="night" className="p-6 sm:p-10">
-        <TestimonialSlider items={TESTIMONIALS} />
+        <ul className="grid gap-6 sm:grid-cols-2">
+          {TEAM.map((m) => (
+            <li key={m.name} className="border-t border-white/12 pt-4">
+              <p className="text-lg font-medium tracking-[-0.02em]">{m.name}</p>
+              <p className="mt-1 text-sm text-accent">{m.role}</p>
+              <p className="mt-2 text-[14px] leading-snug text-night-muted">{m.note}</p>
+            </li>
+          ))}
+        </ul>
       </Card>
     </section>
   )

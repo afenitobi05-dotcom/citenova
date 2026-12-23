@@ -84,7 +84,7 @@ the forms and the Worker.
 ## Edit it
 
 - **`src/data.ts` holds every string, figure and seed record.** Start there:
-  `SITE`, `NAV`, `HOME`, `SERVICES`, `PROCESS`, `PUBLICATIONS`, `TESTIMONIALS`,
+  `SITE`, `NAV`, `HOME`, `SERVICES`, `PROCESS`, `PUBLICATIONS`, `TEAM`, `REVIEWS`,
   `COLLABORATION`, `PACKAGES`, `FAQ`, `CONTACT`, `FOOTER`.
 - **Images** go through `IMAGES` in `src/data.ts` (`public/images/hero.png` and
   `archive.png`). Publication covers are drawn in

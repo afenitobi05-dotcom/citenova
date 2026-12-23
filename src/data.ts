@@ -67,7 +67,7 @@ export const HOME = {
   workTitle: ['Selected', 'publications'],
   processTitle: ['How research', 'moves forward'],
   collaborationTitle: ['Good research', 'deserves to be', 'discovered.'],
-  testimonyTitle: ['Verified', 'feedback'],
+  testimonyTitle: ['The people', 'behind it'],
   cta: {
     title: ['Let’s make your', 'research count.'],
     body: 'Tell us about your paper, your citation goals or your publication plans. An editorial lead replies within two working days.',
@@ -368,36 +368,24 @@ export const PUBLICATIONS: Publication[] = [
   },
 ]
 
-export const TESTIMONIALS = [
-  {
-    quote: 'CITENOVA found that eleven of our references pointed to the wrong DOI. The audit saved the submission and taught our lab a habit we still keep.',
-    name: 'Dr. Anika Rehman',
-    role: 'Principal Investigator, Materials Science',
-    org: 'University of Toronto',
-    verified: 'Verified citation audit, 2026',
-  },
-  {
-    quote: 'The citation analysis was direct and unflattering in the right places. No promises, no vanity metrics — just evidence and a plan we could follow.',
-    name: 'Prof. Tomás Herrera',
-    role: 'Head of Department, Public Health',
-    org: 'Universidad de Chile',
-    verified: 'Verified analysis mandate, 2026',
-  },
-  {
-    quote: 'Our paper was invisible outside one index. Six months after the metadata and dissemination work, it is cited by groups we had never reached.',
-    name: 'Dr. Mei-Ling Chen',
-    role: 'Research Fellow, Digital Humanities',
-    org: 'National Taiwan University',
-    verified: 'Verified tracking programme, 2025',
-  },
-  {
-    quote: 'They refused to add an author who had not contributed. That is exactly why we trust the collaboration programme.',
-    name: 'Dr. Samuel Adeyemi',
-    role: 'Senior Lecturer, Economics',
-    org: 'University of Cape Coast',
-    verified: 'Verified collaboration, 2025',
-  },
+/*
+  There are no invented testimonials here. The earlier quotes were not from
+  real clients and have been removed. These are the real team members, and the
+  place where real client reviews can be read.
+*/
+export const TEAM = [
+  { name: 'Allen Thursthorn', role: 'Chief Executive', note: 'Leads CITENOVA. Message him directly on WhatsApp.' },
+  { name: 'Pearl', role: 'CITENOVA team', note: 'Plans and delivers client work.' },
+  { name: 'Cxprt', role: 'CITENOVA team', note: 'Plans and delivers client work.' },
+  { name: 'Afenit (Afeni Tobi)', role: 'CITENOVA team', note: 'Handles our public Fiverr profile and client orders.' },
 ]
+
+export const REVIEWS = {
+  fiverr:
+    'https://www.fiverr.com/afenit/write-and-publish-esearch-article-in-google-scholar-scopus-jounals',
+  whatsapp: 'https://wa.me/447479811823',
+  phone: '+44 7479 11823',
+}
 
 export const COLLABORATION = {
   title: ['Good research', 'deserves to be', 'discovered.'],
