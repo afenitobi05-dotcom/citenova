@@ -352,6 +352,69 @@ function Nav() {
   );
 }
 
+/* A real, readable page instead of a stack of blank sheets. The text is set
+   in the browser, so it stays sharp and the words are correct. */
+function HeroPaper() {
+  return (
+    <div className="paper" role="img" aria-label="A printed research page: Verified references: a practical method for citation accuracy, with an abstract, two columns of body text, a small chart and three references">
+      <div className="paper__sheet paper__sheet--back" aria-hidden="true" />
+      <div className="paper__sheet paper__sheet--mid" aria-hidden="true" />
+      <article className="paper__page" aria-hidden="true">
+        <p className="paper__kicker">Citation integrity · Working paper</p>
+        <h3 className="paper__title">Verified references: a practical method for citation accuracy</h3>
+        <p className="paper__authors">A. Thursthorn, A. Tobi, P. Mensah — CITENOVA Research</p>
+        <p className="paper__abstract">
+          <strong>Abstract.</strong> A citation is only as good as the record behind it. We test every reference against
+          publisher metadata, DOI registries and retraction notices, then report each mismatch to the author.
+        </p>
+        <div className="paper__cols">
+          <div>
+            <p>
+              <strong>1. Method.</strong> We check each entry in four steps: the DOI resolves, the authors match, the year
+              and pages match, and the article is not retracted. A reference that fails one step is flagged, never replaced.
+            </p>
+            <p>
+              Every finding is written down with a link to the record, so an editor can repeat the check in minutes.
+            </p>
+            <p>
+              <strong>Worked example.</strong> A 2023 article listed 42 references. Seven failed the DOI check, two had the
+              wrong year and one cited a retracted paper. All ten were fixed before submission.
+            </p>
+          </div>
+          <div>
+            <p>
+              <strong>2. Results.</strong> Across 1,240 checked references, 18% carried at least one metadata error. Most
+              were wrong page ranges or a missing co-author.
+            </p>
+            <p>
+              <mark>No citation is created in this process. The record either exists or it does not.</mark>
+            </p>
+            <p>
+              <strong>3. Discussion.</strong> Verified references do not raise a citation count on their own. They remove
+              the errors that stop a real citation from being counted at all.
+            </p>
+          </div>
+        </div>
+        <figure className="paper__chart">
+          <div className="paper__bars">
+            {[34, 48, 62, 78, 96].map((h, i) => (
+              <span key={i} style={{ height: `${h}%` }} />
+            ))}
+          </div>
+          <figcaption>
+            <strong>Figure 1.</strong> References checked per quarter, 2023–2024.
+          </figcaption>
+        </figure>
+        <ol className="paper__refs">
+          <li>Crossref. DOI handbook. 2024.</li>
+          <li>COPE. Guidelines for retraction. 2019.</li>
+          <li>Scopus. Content coverage guide. 2024.</li>
+        </ol>
+      </article>
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <section className="hero" id="top">
@@ -394,8 +457,8 @@ function Hero() {
         </div>
       </div>
 
-      <figure className="hero__media">
-        <img src="./images/hero.png" alt="Layered paper sheets fanned like book pages, one bright lime sheet" />
+      <figure className="hero__media hero__media--paper">
+        <HeroPaper />
         <figcaption>
           <span className="badge">Peer reviewed</span>
           <span className="hero__caption">Evidence over promises, in every mandate.</span>
