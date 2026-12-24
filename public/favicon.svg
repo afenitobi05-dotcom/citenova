@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CITENOVA">
-  <rect width="64" height="64" rx="14" fill="#080808" />
-  <path d="M44 21.5a15 15 0 1 0 0 21" fill="none" stroke="#c9ff2f" stroke-width="8" stroke-linecap="round" />
+  <rect width="64" height="64" rx="15" fill="#080808" />
+  <path d="M45 20.5a16 16 0 1 0 0 23" fill="none" stroke="#c9ff2f" stroke-width="7" stroke-linecap="round" />
+  <path d="M33 25.4 35.6 30.4 40.6 33 35.6 35.6 33 40.6 30.4 35.6 25.4 33 30.4 30.4z" fill="#fff" />
+  <circle cx="45.2" cy="45.6" r="2.4" fill="#c9ff2f" />
 </svg>

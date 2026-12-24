@@ -47,7 +47,7 @@ const TERMS: Section[] = [
     id: 'ethics',
     title: 'Publication and citation ethics',
     paras: [
-      'We do not sell citations. We help research earn real citations: original references, checked against the publisher record. We never insert a fabricated reference, and we never remove a legitimate reference for a fee.',
+      "We don't sell citations; we help research earn genuine citations through quality work and verified references. No fabricated or automated citations at a very affordable rate.",
       'Authorship on collaborative projects follows recorded contribution against CRediT roles. It is agreed in writing before work starts. A fee covers coordination, editorial work and publication costs; it never buys a place in an author list.',
     ],
     list: [

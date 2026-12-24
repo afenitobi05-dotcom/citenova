@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { ArrowUpRight, Check, Mail, MapPin, Phone } from 'lucide-react';
 
@@ -21,6 +21,7 @@ const NAV = [
 ];
 
 const STATS = [
+  { value: '5,000+', label: 'Citations earned for clients' },
   { value: '21', label: 'Five-star Fiverr reviews' },
   { value: '7', label: 'Real client reviews on this page' },
   { value: '4.8', label: 'Client rating, 192 reviews' },
@@ -101,14 +102,26 @@ const TEAM = [
     name: 'Allen Thursthorn',
     role: 'Chief Executive',
     note: 'Runs CITENOVA and reads every project brief himself. Message him on WhatsApp for any question.',
+    img: '',
   },
   {
     name: 'Afeni Tobi',
     role: 'Deputy Chief Executive',
     note: 'Leads delivery on citations and reference checks, and runs our public Fiverr profile.',
+    img: './images/team/afeni.jpg',
   },
-  { name: 'Pearl', role: 'Research team', note: 'Citation analysis and reference checks.' },
-  { name: 'Cxprt', role: 'Research team', note: 'Manuscript preparation and publication support.' },
+  {
+    name: 'Pearl',
+    role: 'Research team',
+    note: 'Citation analysis and reference checks.',
+    img: './images/team/pearl.jpg',
+  },
+  {
+    name: 'Cxprt',
+    role: 'Research team',
+    note: 'Manuscript preparation and publication support.',
+    img: './images/team/cxprt.jpg',
+  },
 ];
 
 const REVIEW_SOURCES = [
@@ -158,10 +171,10 @@ const REVIEW_SOURCES = [
   },
   {
     name: 'CITENOVA',
-    role: 'Our own Fiverr profile — verified client reviews',
+    role: 'Client reviews on our website',
     rating: '4.8',
     count: '192 client reviews',
-    href: 'https://www.fiverr.com/kaysales4k',
+    href: '',
     reviews: [
       {
         name: 'Mohamed C.',
@@ -513,11 +526,29 @@ function Integrity() {
     <section className="integrity">
       <p className="eyebrow eyebrow--light">Academic integrity</p>
       <p className="integrity__text">
-        We do not sell citations. We help research earn real citations: original references, checked against the
-        publisher record, and cited by other authors because the work deserves it. We never fabricate a reference and we
-        never add an automated citation.
+        We don't sell citations; we help research earn genuine citations through quality work and verified references.
+        No fabricated or automated citations at a very affordable rate.
       </p>
       <p className="integrity__note">Every audit is documented. Every claim is traceable to a public record.</p>
+    </section>
+  );
+}
+
+function Citations() {
+  return (
+    <section className="section" id="citations">
+      <header className="section__head">
+        <p className="eyebrow">Citations</p>
+        <h2 className="display">
+          Over 5,000 citations
+          <br />
+          <span className="italic">for clients around the globe</span>
+        </h2>
+      </header>
+      <p className="lead">
+        Our clients now get natural citations without paying us for a citation. Other authors cite the work because it
+        is real, findable and worth citing.
+      </p>
     </section>
   );
 }
@@ -584,6 +615,22 @@ function Collaboration() {
   );
 }
 
+function Face({ img, name }: { img?: string; name: string }) {
+  const [failed, setFailed] = useState(false);
+  if (!img || failed) {
+    return (
+      <span className="quote__avatar" aria-hidden="true">
+        {name[0]}
+      </span>
+    );
+  }
+  return (
+    <span className="quote__avatar" aria-hidden="true">
+      <img className="quote__face" src={img} alt="" onError={() => setFailed(true)} />
+    </span>
+  );
+}
+
 function Team() {
   return (
     <section className="section section--soft" id="testimonials">
@@ -600,9 +647,7 @@ function Team() {
           <article className="quote" key={t.name}>
             <p>{t.note}</p>
             <footer>
-              <span className="quote__avatar" aria-hidden="true">
-                {t.name[0]}
-              </span>
+              <Face img={t.img} name={t.name} />
               <span>
                 <strong>{t.name}</strong>
                 <small>{t.role}</small>
@@ -612,8 +657,8 @@ function Team() {
         ))}
       </div>
       <div className="team__reviews">
-        {REVIEW_SOURCES.map((r) => (
-          <a className="team__review" key={r.href} href={r.href} target="_blank" rel="noreferrer noopener">
+        {REVIEW_SOURCES.filter((r) => r.href).map((r) => (
+          <a className="team__review" key={r.name} href={r.href} target="_blank" rel="noreferrer noopener">
             <span>
               <strong>
                 {r.rating} on Fiverr · {r.name}
@@ -656,17 +701,19 @@ function Team() {
                 </article>
               ))}
             </div>
-            <a className="link" href={s.href} target="_blank" rel="noreferrer noopener">
-              Check these reviews on Fiverr <Arrow />
-            </a>
+            {s.href && (
+              <a className="link" href={s.href} target="_blank" rel="noreferrer noopener">
+                Check these reviews on Fiverr <Arrow />
+              </a>
+            )}
           </section>
         ))}
       </div>
       <div className="team__contact">
         <p>
-          <strong>Real reviews, not written by us.</strong> Every review above is copied from Fiverr. Open the profile
-          to check it. To speak to a person, message our chief executive, Allen Thursthorn, on WhatsApp:{' '}
-          {REVIEWS.phone}.
+          <strong>Real reviews, not written by us.</strong> The first group is copied from our Fiverr profile, and you can
+          open it to check. The second group comes from clients of our website. To speak to a person, message our chief
+          executive, Allen Thursthorn, on WhatsApp: {REVIEWS.phone}.
         </p>
         <div className="team__actions">
           <a className="btn btn--accent btn--sm" href={REVIEW_SOURCES[0].href} target="_blank" rel="noreferrer noopener">
@@ -811,24 +858,131 @@ function Contact() {
   );
 }
 
-function Footer() {
-  const columns = useMemo(
-    () => [
-      {
-        title: 'Company',
-        links: ['About', 'Services', 'Contact'],
-      },
-      {
-        title: 'Legal',
-        links: ['Privacy policy', 'Terms of service', 'Academic integrity'],
-      },
-      {
-        title: 'Connect',
-        links: ['LinkedIn', 'X', 'ORCID', 'ResearchGate'],
-      },
+/* One family of solid brand marks, so the footer row looks even next to
+   TikTok and Pinterest, which have no outline glyph. */
+const brand = (path: string, label: string) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" role="img" aria-label={label} focusable="false">
+    <path d={path} />
+  </svg>
+);
+
+const BRAND_PATHS = {
+  Facebook:
+    'M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3V14h2.7v8h3.5z',
+  Instagram:
+    'M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 2.1a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2zm6.4-2.5a1.45 1.45 0 1 1-2.9 0 1.45 1.45 0 0 1 2.9 0z',
+  TikTok:
+    'M19.6 6.3a5.7 5.7 0 0 1-3.3-1.1 5.7 5.7 0 0 1-2-2.7h-3.4v13.2a2.6 2.6 0 1 1-1.9-2.5V9.7a6 6 0 1 0 5.3 6V8.9a9 9 0 0 0 5.3 1.7V7.2z',
+  Pinterest:
+    'M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 .1-2.9l1.2-5.1s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.8 1.6 1.8 1.8 0 3.2-1.9 3.2-4.7 0-2.5-1.8-4.2-4.3-4.2-2.9 0-4.6 2.2-4.6 4.5 0 .9.3 1.8.8 2.3.1.1.1.2.1.3l-.3 1.1c0 .2-.1.2-.3.1-1.2-.6-2-2.3-2-3.9 0-3.2 2.3-6.1 6.6-6.1 3.5 0 6.2 2.5 6.2 5.8 0 3.5-2.2 6.3-5.2 6.3-1 0-2-.5-2.3-1.2l-.6 2.4c-.2.9-.7 2-1.1 2.6A10 10 0 1 0 12 2z',
+  X: 'M18.9 3H21l-6.5 7.5L22 21h-6.2l-4.6-6-5.2 6H2l7-8L2.3 3h6.3l4.2 5.6L18.9 3zm-1.1 16.2h1.2L7.3 4.7H6l11.8 14.5z',
+  LinkedIn:
+    'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm6.5 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.07-1.9-3.07-1.9 0-2.2 1.46-2.2 2.97V21h-4V9z',
+  YouTube:
+    'M21.6 7.2a2.8 2.8 0 0 0-1.97-1.98C17.9 4.75 12 4.75 12 4.75s-5.9 0-7.63.47A2.8 2.8 0 0 0 2.4 7.2C1.93 8.93 1.93 12 1.93 12s0 3.07.47 4.8a2.8 2.8 0 0 0 1.97 1.98c1.73.47 7.63.47 7.63.47s5.9 0 7.63-.47a2.8 2.8 0 0 0 1.97-1.98c.47-1.73.47-4.8.47-4.8s0-3.07-.47-4.8zM10 15.5v-7l6 3.5-6 3.5z',
+};
+
+const SOCIALS = [
+  { label: 'Facebook', href: 'https://www.facebook.com/citenova', icon: brand(BRAND_PATHS.Facebook, 'Facebook') },
+  { label: 'Instagram', href: 'https://www.instagram.com/citenova', icon: brand(BRAND_PATHS.Instagram, 'Instagram') },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@citenova', icon: brand(BRAND_PATHS.TikTok, 'TikTok') },
+  { label: 'Pinterest', href: 'https://www.pinterest.com/citenova', icon: brand(BRAND_PATHS.Pinterest, 'Pinterest') },
+  { label: 'X', href: 'https://x.com/citenova', icon: brand(BRAND_PATHS.X, 'X') },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/citenova', icon: brand(BRAND_PATHS.LinkedIn, 'LinkedIn') },
+  { label: 'YouTube', href: 'https://www.youtube.com/@citenova', icon: brand(BRAND_PATHS.YouTube, 'YouTube') },
+];
+
+const POLICIES = {
+  privacy: {
+    title: 'Privacy policy',
+    paras: [
+      'CITENOVA holds your data. Our address is 48 Research Square, London EC1A 4HD, United Kingdom. Our email is hello@citenova.org.',
+      'We collect the name, email address and project details that you send us. Our payment provider collects your card details. We never see your full card number.',
+      'We use your data to answer your enquiry, to do the work you order, and to keep the records that UK accounting law requires.',
+      'We keep enquiry messages for 24 months. We keep client and invoice records for 6 years.',
+      'We share data only with the named editors on your project, our payment provider and our email provider. We never sell your data.',
+      'You can ask for a copy of your data, ask us to correct it, or ask us to delete it. Write to hello@citenova.org. You can also complain to the Information Commissioner’s Office at ico.org.uk.',
+      'This site uses only the cookies it needs to work. We do not use advertising cookies.',
     ],
-    [],
+  },
+  returns: {
+    title: 'Return policy',
+    paras: [
+      'Our work is a digital service. You pay for a written deliverable: a report, an audit, a reviewed manuscript or a submission file.',
+      'You can cancel and get a full refund within 14 days of your order if the work has not started. This is your right under the Consumer Contracts Regulations 2013.',
+      'If you ask us to start before the 14 days end, the right to cancel stops when the work starts. We ask you to agree to this in writing.',
+      'If the deliverable does not match the agreed brief, tell us within 14 days of delivery. We correct it at no cost, or we refund it.',
+      'To cancel or return an order, email hello@citenova.org with your order reference.',
+    ],
+  },
+  refunds: {
+    title: 'Refund policy',
+    paras: [
+      'Full refund: you cancel before the work starts.',
+      'Full refund: we deliver more than 10 working days after the agreed date, unless we agreed a new date with you.',
+      'Full refund: the deliverable does not match the agreed brief and we cannot correct it.',
+      'Part refund: we have started the work and you cancel. We refund the part we have not done.',
+      'No refund after a complete delivery. A journal decision is not a defect: peer review is independent, and no one can promise acceptance. If a journal asks for changes, we revise the work once at no cost.',
+      'We pay refunds to the same payment method within 14 days of approval.',
+    ],
+  },
+  payment: {
+    title: 'Payment options',
+    paras: [
+      'Bank transfer in GBP, EUR or USD. We send an invoice with our bank details.',
+      'Card payment by Visa, Mastercard or American Express through our payment provider. We add no card fee.',
+      'PayPal, in GBP, EUR or USD.',
+      'Orders under £1,000 are paid in advance. Larger projects start with a 50% deposit; the balance is due on delivery.',
+      'We send a receipt for every payment. Prices are in GBP and include any VAT that applies.',
+      'No work starts before the payment or the deposit arrives.',
+    ],
+  },
+  terms: {
+    title: 'Terms of service',
+    paras: [
+      'We provide citation analysis, reference checks, editorial support and publication support. You can read the scope of each service in the Services section.',
+      'We do not sell citations. We do not fabricate references. We do not promise publication, a citation count or a place in an author list.',
+      'You confirm that the work you send us is yours, and that you have the right to share it.',
+      'You own the deliverable when we receive full payment. We keep a copy for our records.',
+      'We keep your manuscript confidential. We share it only with the editors on your project.',
+      'Our liability is limited to the fee you paid for the service. We are not liable for a journal decision.',
+      'These terms follow the law of England and Wales. The courts of England and Wales have jurisdiction.',
+      'Last updated 24 December 2026.',
+    ],
+  },
+};
+
+type PolicyKey = keyof typeof POLICIES;
+
+function PolicyPanel({ entry, onClose }: { entry: { title: string; paras: string[] }; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  return (
+    <div className="policy" role="dialog" aria-modal="true" aria-label={entry.title} onClick={onClose}>
+      <div className="policy__panel" onClick={(e) => e.stopPropagation()}>
+        <div className="policy__head">
+          <h3>{entry.title}</h3>
+          <button type="button" className="policy__close" onClick={onClose} aria-label="Close">
+            ×
+          </button>
+        </div>
+        {entry.paras.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </div>
+    </div>
   );
+}
+
+function Footer() {
+  const [policy, setPolicy] = useState<PolicyKey | null>(null);
+
 
   return (
     <footer className="footer">
@@ -836,22 +990,62 @@ function Footer() {
         <div className="footer__brand">
           <span className="logo__word">CITENOVA</span>
           <p>Advancing Research. Amplifying Citations.</p>
-        </div>
-        {columns.map((col) => (
-          <div className="footer__col" key={col.title}>
-            <h3>{col.title}</h3>
-            <ul>
-              {col.links.map((link) => (
-                <li key={link}>
-                  <a href="#top" onClick={(e) => { e.preventDefault(); scrollToId('top'); }}>
-                    {link}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div className="footer__socials">
+            {SOCIALS.map((s) => (
+              <a
+                className="footer__social"
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={s.label}
+                title={s.label}
+              >
+                {s.icon}
+              </a>
+            ))}
           </div>
-        ))}
+        </div>
+        <div className="footer__col">
+          <h3>Company</h3>
+          <ul>
+            <li>
+              <a href="#about" onClick={() => scrollToId('about')}>About</a>
+            </li>
+            <li>
+              <a href="#services" onClick={() => scrollToId('services')}>Services</a>
+            </li>
+            <li>
+              <a href="#contact" onClick={() => scrollToId('contact')}>Contact</a>
+            </li>
+          </ul>
+        </div>
+        <div className="footer__col">
+          <h3>Policies</h3>
+          <ul>
+            {(Object.keys(POLICIES) as PolicyKey[]).map((key) => (
+              <li key={key}>
+                <button type="button" className="footer__policy" onClick={() => setPolicy(key)}>
+                  {POLICIES[key].title}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="footer__col">
+          <h3>Follow us</h3>
+          <ul>
+            {SOCIALS.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noreferrer noopener">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
+      {policy && <PolicyPanel entry={POLICIES[policy]} onClose={() => setPolicy(null)} />}
       <div className="footer__wordmark" aria-hidden="true">
         CITENOVA
       </div>
@@ -881,6 +1075,7 @@ export default function App() {
         <About />
         <Services />
         <Integrity />
+        <Citations />
         <Process />
         <Collaboration />
         <Team />

@@ -72,7 +72,7 @@ export const HOME = {
     action: 'Start a conversation',
   },
   integrity:
-    'We do not sell citations. We help research earn real citations: original references, checked against the publisher record, and cited by other authors because the work deserves it. We never fabricate a reference and we never add an automated citation.',
+    "We don't sell citations; we help research earn genuine citations through quality work and verified references. No fabricated or automated citations at a very affordable rate.",
 }
 
 /** Partner institutions and indexers shown in the scrolling strip. */
