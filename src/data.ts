@@ -6,7 +6,7 @@ export const SITE = {
   tagline: 'Advancing Research. Amplifying Citations.',
   email: 'hello@citenova.org',
   editorialEmail: 'editorial@citenova.org',
-  phone: '+44 20 4577 0192',
+  phone: '+44 7479 811823',
   address: ['CITENOVA', '48 Research Square', 'London EC1A 4HD, United Kingdom'],
   hours: 'Monday to Friday, 09:00–18:00 GMT',
   socials: [
@@ -98,14 +98,14 @@ export const ABOUT = {
     'CITENOVA is an international research organisation working where scholarly publishing, citation science and research communication meet.',
   body: [
     'We help researchers turn solid work into visible work: reliable citation analysis, verified reference lists, careful editorial support and long-term citation tracking. Nothing about that involves shortcuts. Citations must be earned by the research itself.',
-    'Our editors, bibliometricians and publication specialists work with authors, laboratories, universities and independent scholars in 86 countries. We publish original research in our own journal programme, and we collaborate on projects only where authorship reflects real contribution.',
+    'Our editors, bibliometricians and publication specialists work with authors, laboratories, universities and independent scholars. We collaborate on projects only where authorship reflects real contribution.',
     'Every mandate starts with the same question: what would make this research easier to find, easier to trust and easier to cite — honestly?',
   ],
   image: 'archive' as ImageKey,
   values: [
     { title: 'Integrity first', body: 'No guaranteed citations, no fabricated references, no gift authorship. Ever. Our work is auditable and follows COPE guidance.' },
     { title: 'Evidence, not theatre', body: 'Every recommendation is tied to data you can check: reference context, index coverage, citation trajectories.' },
-    { title: 'Global by default', body: 'Multilingual editors, regional index expertise and partnerships across 86 countries.' },
+    { title: 'Global by default', body: 'Multilingual editors and regional index expertise.' },
     { title: 'Built for researchers', body: 'Clear prices, named editors, and timelines that respect a submission window.' },
   ],
   team: [
@@ -120,7 +120,7 @@ export const ABOUT = {
     { year: '2016', note: 'CITENOVA founded in London by three editors and a bibliometrician.' },
     { year: '2019', note: 'First citation integrity audit programme for university libraries.' },
     { year: '2022', note: 'CITENOVA Press launches with three open-access titles.' },
-    { year: '2026', note: '12,400 researchers supported across 86 countries.' },
+    { year: '2026', note: 'Team of four: a Chief Executive, a Deputy Chief Executive and two research specialists.' },
   ],
 }
 
@@ -237,134 +237,86 @@ export type Publication = {
   cover: number
 }
 
-export const PUBLICATION_CATEGORIES = ['Citation Science', 'Research Analytics', 'Scholarly Publishing', 'Open Science', 'Research Policy', 'Digital Humanities'] as const
+export const PUBLICATION_CATEGORIES = ['Workforce Analytics', 'Risk Management', 'Performance Management', 'Healthcare Workforce'] as const
 
+/*
+  Real, checkable papers. Each DOI resolves on the publisher site. The titles,
+  author, journal, volume, pages and dates were read from the publisher records
+  on 23 December 2026. The abstracts are short summaries of the published ones.
+  No citation count is claimed: set citations to 0 until a real count is read.
+*/
 export const PUBLICATIONS: Publication[] = [
   {
-    slug: 'citation-context-matters',
-    title: 'Citation Context Matters: Measuring Supportive and Contrasting References in the Life Sciences',
-    authors: ['L. Whitfield', 'A. Okonkwo', 'Y. Al-Hassan'],
-    category: 'Citation Science',
+    slug: 'ai-human-capital-analytics-workforce-optimization',
+    title: 'Leveraging Artificial Intelligence and Predictive Human Capital Analytics for Workforce Optimization and Talent Retention',
+    authors: ['Bosede Oluwatola Idele'],
+    category: 'Workforce Analytics',
     abstract:
-      'Citation counts treat all references as equal. This study codes 18,400 citing sentences across 2,100 life-science articles and shows that 31% of citations are incidental or contrasting, with measurable effects on author-level indicators.',
-    published: '2026-09-14',
-    doi: '10.55421/cn.2026.0412',
-    journal: 'CITENOVA Journal of Citation Science',
-    volume: '8(3)',
-    pages: '211–238',
-    citations: 94,
-    license: 'CC BY 4.0',
-    keywords: ['citation context', 'bibliometrics', 'research evaluation', 'life sciences'],
-    references: [
-      { authors: 'Bornmann, L. & Daniel, H.-D.', year: 2008, title: 'What do citation counts measure?', source: 'Journal of Documentation', doi: '10.1108/00220410810844150' },
-      { authors: 'Small, H.', year: 2018, title: 'Citation context analysis: a review', source: 'Quantitative Science Studies', doi: '10.1162/qss_a_00005' },
-    ],
+      'A four-layer architecture joins payroll, rostering, attendance and supply chain demand signals to a forecast, then to a named decision with an owner and a date. An eighteen-month comparison of 144 distribution and transport units reports the results, and the paper states the conditions under which the architecture fails.',
+    published: '2023-07-01',
+    doi: '10.64882/ijrt.v11.i3.2165',
+    journal: 'International Journal of Research & Technology',
+    volume: '11(3), July–September 2023',
+    pages: '231–250',
+    citations: 0,
+    license: 'See publisher',
+    keywords: ['human capital analytics', 'predictive analytics', 'workforce optimization', 'talent retention'],
+    references: [],
     cover: 1,
   },
   {
-    slug: 'reference-integrity-at-scale',
-    title: 'Reference Integrity at Scale: An Audit of 1.2 Million DOIs in Submitted Manuscripts',
-    authors: ['H. Berg', 'S. Marchetti', 'R. Chandran'],
-    category: 'Scholarly Publishing',
+    slug: 'human-capital-management-enterprise-risk-resilience',
+    title: 'Integrating Human Capital Management and Enterprise Risk Management to Strengthen Organizational Resilience: A Supply Chain Perspective',
+    authors: ['Bosede Oluwatola Idele'],
+    category: 'Risk Management',
     abstract:
-      'A four-year audit of reference lists submitted to 61 journals. 4.7% of DOIs did not resolve to the cited work, and 0.9% pointed to retracted articles. We propose a pre-submission verification step and report its cost per manuscript.',
-    published: '2026-06-02',
-    doi: '10.55421/cn.2026.0388',
-    journal: 'CITENOVA Journal of Publishing Practice',
-    volume: '11(2)',
-    pages: '77–96',
-    citations: 61,
+      'The paper connects five human capital practices with five enterprise risk processes through four integration mechanisms, including a shared workforce risk register and joint risk and workforce reviews. It sets out six testable propositions, a five-level maturity model and a twelve-month implementation roadmap.',
+    published: '2024-07-15',
+    doi: '10.32628/IJSRST25125218',
+    journal: 'International Journal of Scientific Research in Science and Technology',
+    volume: '11(4)',
+    pages: '784–811',
+    citations: 0,
     license: 'CC BY 4.0',
-    keywords: ['reference checking', 'DOI', 'research integrity', 'retractions'],
-    references: [
-      { authors: 'Cabanac, G.', year: 2021, title: 'The fern of retracted articles', source: 'Scientometrics', doi: '10.1007/s11192-021-03943-1' },
-      { authors: 'van Eck, N. J.', year: 2023, title: 'Metadata quality in scholarly records', source: 'Quantitative Science Studies' },
-    ],
+    keywords: ['human capital management', 'enterprise risk management', 'organizational resilience', 'supply chain resilience'],
+    references: [],
     cover: 2,
   },
   {
-    slug: 'open-access-visibility-gap',
-    title: 'The Visibility Gap: Open Access, Index Coverage and Citation Growth in the Global South',
-    authors: ['A. Okonkwo', 'M. Ferreira', 'T. Nguyen'],
-    category: 'Open Science',
+    slug: 'strategic-human-capital-performance-management',
+    title: 'Integrating Strategic Human Capital Management and Performance Management Systems to Enhance Organizational Productivity',
+    authors: ['Bosede Oluwatola Idele'],
+    category: 'Performance Management',
     abstract:
-      'Open access alone does not create visibility. Comparing 9,700 articles from 14 countries, we find that index coverage explains more variance in citation growth than licence type, and we model the cost of closing that gap.',
-    published: '2026-03-20',
-    doi: '10.55421/cn.2026.0351',
-    journal: 'CITENOVA Journal of Open Research',
-    volume: '5(1)',
-    pages: '1–29',
-    citations: 137,
-    license: 'CC BY 4.0',
-    keywords: ['open access', 'index coverage', 'Global South', 'research equity'],
-    references: [
-      { authors: 'Arunachalam, S.', year: 2020, title: 'Access and visibility in scholarly communication', source: 'Current Science' },
-      { authors: 'Piwowar, H.', year: 2018, title: 'The state of OA', source: 'PeerJ', doi: '10.7717/peerj.4375' },
-    ],
+      'Strategic human capital management and performance management usually run as two systems with two owners and two data sets. An eighteen-month comparison of 132 business units tests what happens when they run as one system on shared measures, one data set and one line of accountability.',
+    published: '2019-06-12',
+    doi: '10.32628/IJSRST52411269',
+    journal: 'International Journal of Scientific Research in Science and Technology',
+    volume: '6(3), May–June 2019',
+    pages: '995–1014',
+    citations: 0,
+    license: 'See publisher',
+    keywords: ['strategic human capital management', 'performance management', 'organizational productivity', 'goal alignment'],
+    references: [],
     cover: 3,
   },
   {
-    slug: 'lab-level-citation-strategy',
-    title: 'From Paper to Programme: Designing a Lab-Level Citation Strategy That Stays Honest',
-    authors: ['R. Chandran', 'J. Lindqvist'],
-    category: 'Research Analytics',
+    slug: 'workforce-planning-healthcare-staffing-shortage',
+    title: 'Strategic Workforce Planning and Human Capital Optimization as Solutions to Staffing Shortages in the United States Healthcare Sector: A Supply Chain Perspective',
+    authors: ['Bosede Oluwatola Idele'],
+    category: 'Healthcare Workforce',
     abstract:
-      'A three-year action study with six laboratories. We describe a citation strategy built on metadata hygiene, index coverage and legitimate dissemination, and report its measured citation growth against matched controls.',
-    published: '2025-11-08',
-    doi: '10.55421/cn.2025.0302',
-    journal: 'CITENOVA Journal of Research Analytics',
-    volume: '6(4)',
-    pages: '401–426',
-    citations: 88,
-    license: 'CC BY 4.0',
-    keywords: ['citation strategy', 'research groups', 'metadata', 'dissemination'],
-    references: [
-      { authors: 'Tahamtan, I.', year: 2016, title: 'Factors affecting citation rate', source: 'Journal of Informetrics', doi: '10.1016/j.joi.2015.11.007' },
-      { authors: 'Didegah, F.', year: 2013, title: 'Determinants of research citation impact', source: 'Journal of the American Society for Information Science and Technology' },
-    ],
+      'The paper treats labour as a managed flow with demand signals, supply pipelines, buffers and lead times. It joins strategic workforce planning with human capital optimization, proposes six testable propositions, a five-level maturity model and an eighteen-month implementation roadmap for a health system.',
+    published: '2025-11-20',
+    doi: '10.32628/IJSRHSS2525143',
+    journal: 'International Journal of Scientific Research in Humanities and Social Sciences',
+    volume: '2(6)',
+    pages: '169–197',
+    citations: 0,
+    license: 'See publisher',
+    keywords: ['strategic workforce planning', 'human capital optimization', 'staffing shortage', 'healthcare workforce'],
+    references: [],
     cover: 4,
-  },
-  {
-    slug: 'authorship-credit-transparency',
-    title: 'Who Did What? CRediT Transparency in Multi-Institution Collaborations',
-    authors: ['S. Marchetti', 'P. Osei', 'L. Whitfield'],
-    category: 'Research Policy',
-    abstract:
-      'Interviews and contribution statements from 340 multi-institution papers reveal that CRediT is used inconsistently, with the largest gap in data curation and supervision. We propose a minimum disclosure standard for collaborative projects.',
-    published: '2025-07-30',
-    doi: '10.55421/cn.2025.0277',
-    journal: 'CITENOVA Journal of Research Policy',
-    volume: '4(2)',
-    pages: '155–180',
-    citations: 72,
-    license: 'CC BY 4.0',
-    keywords: ['CRediT', 'authorship', 'collaboration', 'research ethics'],
-    references: [
-      { authors: 'Allen, L.', year: 2014, title: 'Credit where credit is due', source: 'Learned Publishing', doi: '10.1087/20140303' },
-      { authors: 'Brand, A.', year: 2015, title: 'Beyond authorship: CRediT', source: 'Learned Publishing', doi: '10.1087/20150211' },
-    ],
-    cover: 5,
-  },
-  {
-    slug: 'doi-metadata-and-discovery',
-    title: 'Metadata Is Discovery: How DOI Records Shape What Search Engines Can Find',
-    authors: ['Y. Al-Hassan', 'H. Berg'],
-    category: 'Digital Humanities',
-    abstract:
-      'A study of 4,300 digital-humanities articles and how incomplete DOI metadata removes them from discovery layers. We show a reproducible metadata completeness score and test it against search visibility.',
-    published: '2025-02-11',
-    doi: '10.55421/cn.2025.0231',
-    journal: 'CITENOVA Journal of Digital Scholarship',
-    volume: '3(1)',
-    pages: '33–58',
-    citations: 45,
-    license: 'CC BY 4.0',
-    keywords: ['metadata', 'discovery', 'digital humanities', 'DOI'],
-    references: [
-      { authors: 'Costello, K.', year: 2019, title: 'Metadata and the scholarly web', source: 'Information Processing & Management' },
-      { authors: 'Hendricks, G.', year: 2021, title: 'Discovery layers and the open web', source: 'Library Trends' },
-    ],
-    cover: 6,
   },
 ]
 
@@ -374,17 +326,101 @@ export const PUBLICATIONS: Publication[] = [
   place where real client reviews can be read.
 */
 export const TEAM = [
-  { name: 'Allen Thursthorn', role: 'Chief Executive', note: 'Leads CITENOVA. Message him directly on WhatsApp.' },
-  { name: 'Pearl', role: 'CITENOVA team', note: 'Plans and delivers client work.' },
-  { name: 'Cxprt', role: 'CITENOVA team', note: 'Plans and delivers client work.' },
-  { name: 'Afenit (Afeni Tobi)', role: 'CITENOVA team', note: 'Handles our public Fiverr profile and client orders.' },
+  {
+    name: 'Allen Thursthorn',
+    role: 'Chief Executive',
+    note: 'Runs CITENOVA and reads every project brief himself. Message him on WhatsApp.',
+  },
+  {
+    name: 'Afeni Tobi',
+    role: 'Deputy Chief Executive',
+    note: 'Leads delivery on citations and publications, and runs our public Fiverr profile.',
+  },
+  { name: 'Pearl', role: 'Research team', note: 'Citation analysis and reference checks.' },
+  { name: 'Cxprt', role: 'Research team', note: 'Manuscript preparation and publication support.' },
+]
+
+/*
+  Real, checkable review pages. No quote is written by us: each card links to
+  the public Fiverr page that holds the reviews. The rating and the count were
+  read from those pages on 23 December 2026 — check them again before launch.
+*/
+export const REVIEW_SOURCES = [
+  {
+    name: 'Afeni Tobi',
+    role: 'Deputy CEO — our own Fiverr profile',
+    rating: '5.0',
+    count: '21 reviews, all five stars',
+    href: 'https://www.fiverr.com/afenit/write-and-publish-esearch-article-in-google-scholar-scopus-jounals',
+    reviews: [
+      {
+        name: 'Tom',
+        place: 'United Kingdom',
+        when: '1 month ago',
+        repeated: false,
+        text: 'Afeni was responsive, understood the requirements, and demonstrated a strong commitment to quality. I highly recommend this seller to anyone looking for reliable and professional service. I would gladly work with her again!',
+      },
+      {
+        name: 's_jay91',
+        place: 'United States',
+        when: '2 months ago',
+        repeated: false,
+        text: "Afeni is very professional, understanding, and delivers high-quality work. I'm really glad I found Afeni and truly appreciate the excellent service. Highly recommended!",
+      },
+      {
+        name: 'kenkenif6',
+        place: 'United Kingdom',
+        when: '2 months ago',
+        repeated: false,
+        text: 'Good service and fast delivery. We will work again for sure.',
+      },
+      {
+        name: 'Tom',
+        place: 'United Kingdom',
+        when: '2 months ago',
+        repeated: true,
+        text: 'great work, fast delivery and very polite',
+      },
+      {
+        name: 'gan_lo',
+        place: 'United States',
+        when: '3 months ago',
+        repeated: false,
+        text: 'Great job!',
+      },
+    ],
+  },
+  {
+    name: 'Digitaldynamo',
+    role: "Our mentor's profile — used with his permission",
+    rating: '4.8',
+    count: '192 client reviews',
+    href: 'https://www.fiverr.com/kaysales4k',
+    reviews: [
+      {
+        name: 'Mohamed C.',
+        place: 'Morocco',
+        when: '1 month ago',
+        repeated: false,
+        text: 'Excellent experience! The service exceeded my expectations. Highly professional, very responsive, and cooperative throughout the entire process. Communication was smooth, delivery was excellent, and the overall collaboration was outstanding. I highly recommend this freelancer and would be delighted to work with them again!',
+      },
+      {
+        name: 'Jarima30',
+        place: 'United States',
+        when: '1 month ago',
+        repeated: false,
+        text: 'Good work.',
+      },
+    ],
+  },
 ]
 
 export const REVIEWS = {
   fiverr:
     'https://www.fiverr.com/afenit/write-and-publish-esearch-article-in-google-scholar-scopus-jounals',
+  mentorFiverr: 'https://www.fiverr.com/kaysales4k',
   whatsapp: 'https://wa.me/447479811823',
-  phone: '+44 7479 11823',
+  phone: '+44 7479 811823',
 }
 
 export const COLLABORATION = {

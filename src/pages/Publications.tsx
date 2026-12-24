@@ -40,7 +40,7 @@ export function Publications() {
       <PageHero
         title={['The', 'publication library']}
         eyebrow="Publications and our work"
-        intro="Original research from the CITENOVA journal programme and work published through our editorial services. Every record lists its authors, category, abstract, date, DOI and citation information."
+        intro="Published papers with a live DOI. Every card opens the publisher record, so you can check the authors, the journal, the pages and the licence."
         aside={
           <p className="mt-6 text-sm text-muted">
             {publications.length} records · {PUBLICATION_CATEGORIES.length} categories · updated as papers are published

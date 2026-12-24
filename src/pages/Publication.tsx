@@ -13,9 +13,10 @@ import { useDocumentTitle } from '../lib/storage'
 function apaAuthors(authors: string[]) {
   return authors
     .map((a) => {
-      const [initial, ...rest] = a.replace(/\./g, '').trim().split(/\s+/)
-      const family = rest.join(' ')
-      return `${family}, ${initial[0] ?? ''}.`
+      const parts = a.replace(/\./g, '').trim().split(/\s+/)
+      const family = parts.pop() ?? ''
+      const initials = parts.map((p) => `${p[0] ?? ''}.`).join(' ')
+      return `${family}, ${initials}`
     })
     .join(', ')
 }
@@ -107,11 +108,18 @@ export function Publication() {
             <div className="grid grid-cols-2 gap-4 border-t border-line bg-soft px-5 py-4">
               <div>
                 <p className="caps text-muted">Citations</p>
-                <p className="mt-1 text-2xl tracking-[-0.04em] tabular-nums">{p.citations}</p>
+                <p className="mt-1 text-2xl tracking-[-0.04em] tabular-nums">{p.citations > 0 ? p.citations : '—'}</p>
               </div>
               <div>
                 <p className="caps text-muted">DOI</p>
-                <p className="mt-1 text-[13.5px] break-all tabular-nums">{p.doi}</p>
+                <a
+                  href={`https://doi.org/${p.doi}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 block text-[13.5px] break-all tabular-nums hov:underline"
+                >
+                  {p.doi}
+                </a>
               </div>
             </div>
           </div>
@@ -191,6 +199,7 @@ export function Publication() {
                 ['Published', longDate(p.published)],
                 ['Licence', p.license],
                 ['DOI', p.doi],
+                ['Publisher record', `doi.org/${p.doi}`],
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 border-b border-line pb-2">
                   <dt className="text-muted">{k}</dt>

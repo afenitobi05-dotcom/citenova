@@ -22,9 +22,9 @@ const NAV = [
 ];
 
 const STATS = [
-  { value: '12,400', label: 'Researchers supported' },
-  { value: '86', label: 'Countries reached' },
-  { value: '215,000', label: 'Citations tracked' },
+  { value: '4', label: 'Peer-reviewed papers listed' },
+  { value: '21', label: 'Five-star Fiverr reviews' },
+  { value: '4.8', label: 'Mentor rating, 192 reviews' },
 ];
 
 const MARQUEE = [
@@ -87,33 +87,48 @@ const SERVICES = [
   },
 ];
 
+/* Real papers. Titles, author, journal, volume, pages and dates come from the
+   publisher records (checked 23 December 2026). Each DOI resolves there. */
 const PUBLICATIONS = [
   {
-    title: 'Citation Context Matters: Measuring Supportive and Contrasting References in the Life Sciences',
-    authors: 'L. Whitfield, A. Okonkwo, Y. Al-Hassan',
-    category: 'Citation Science',
-    date: '14 September 2026',
-    doi: '10.55421/cn.2026.0412',
+    title: 'Leveraging Artificial Intelligence and Predictive Human Capital Analytics for Workforce Optimization and Talent Retention',
+    authors: 'Bosede Oluwatola Idele',
+    category: 'Workforce Analytics',
+    date: '2023',
+    journal: 'International Journal of Research & Technology 11(3)',
+    doi: '10.64882/ijrt.v11.i3.2165',
     abstract:
-      'Citation counts treat all references as equal. This study codes 18,400 citing sentences across 2,100 life-science articles and shows that 31% of citations are incidental or contrasting, with measurable effects on author-level indicators.',
+      'A four-layer architecture joins payroll, rostering and demand data to a forecast, then to a named decision with an owner and a date. An eighteen-month study of 144 distribution and transport units reports the results.',
   },
   {
-    title: 'Reference Integrity at Scale: An Audit of 1.2 Million DOIs in Submitted Manuscripts',
-    authors: 'H. Berg, G. Cabanac, Y. Al-Hassan',
-    category: 'Scholarly Publishing',
-    date: '2 July 2026',
-    doi: '10.55421/cn.2026.0288',
+    title: 'Integrating Human Capital Management and Enterprise Risk Management to Strengthen Organizational Resilience: A Supply Chain Perspective',
+    authors: 'Bosede Oluwatola Idele',
+    category: 'Risk Management',
+    date: '15 July 2024',
+    journal: 'International Journal of Scientific Research in Science and Technology 11(4)',
+    doi: '10.32628/IJSRST25125218',
     abstract:
-      'A large-scale audit of reference metadata in submitted manuscripts finds that one in nine DOI links resolves to a record that differs from the cited claim, and sets out a practical pre-submission check.',
+      'Five human capital practices are linked to five enterprise risk processes through four integration mechanisms, with six testable propositions, a five-level maturity model and a twelve-month roadmap.',
   },
   {
-    title: 'The Visibility Gap: Open Access, Index Coverage and Citation Growth in the Global South',
-    authors: 'A. Okonkwo, M.-L. Chen',
-    category: 'Open Science',
-    date: '19 May 2026',
-    doi: '10.55421/cn.2026.0197',
+    title: 'Integrating Strategic Human Capital Management and Performance Management Systems to Enhance Organizational Productivity',
+    authors: 'Bosede Oluwatola Idele',
+    category: 'Performance Management',
+    date: '12 June 2019',
+    journal: 'International Journal of Scientific Research in Science and Technology 6(3)',
+    doi: '10.32628/IJSRST52411269',
     abstract:
-      'Open access alone does not close the citation gap. Comparing 48,000 articles across six regions, the study isolates index coverage and metadata quality as the strongest predictors of discovery.',
+      'An eighteen-month comparison of 132 business units tests what happens when strategic human capital management and performance management run as one system on shared measures and one data set.',
+  },
+  {
+    title: 'Strategic Workforce Planning and Human Capital Optimization as Solutions to Staffing Shortages in the United States Healthcare Sector: A Supply Chain Perspective',
+    authors: 'Bosede Oluwatola Idele',
+    category: 'Healthcare Workforce',
+    date: '20 November 2025',
+    journal: 'International Journal of Scientific Research in Humanities and Social Sciences 2(6)',
+    doi: '10.32628/IJSRHSS2525143',
+    abstract:
+      'Labour is treated as a managed flow with demand signals, supply pipelines, buffers and lead times. The paper joins workforce planning with human capital optimization and sets out an eighteen-month roadmap.',
   },
 ];
 
@@ -131,24 +146,96 @@ const TEAM = [
   {
     name: 'Allen Thursthorn',
     role: 'Chief Executive',
-    note: 'Leads CITENOVA. Message him directly on WhatsApp for any question about a project.',
+    note: 'Runs CITENOVA and reads every project brief himself. Message him on WhatsApp for any question.',
   },
-  { name: 'Pearl', role: 'CITENOVA team', note: 'Part of the team that plans and delivers client work.' },
-  { name: 'Cxprt', role: 'CITENOVA team', note: 'Part of the team that plans and delivers client work.' },
-  { name: 'Afenit (Afeni Tobi)', role: 'CITENOVA team', note: 'Handles our public Fiverr profile and client orders.' },
+  {
+    name: 'Afeni Tobi',
+    role: 'Deputy Chief Executive',
+    note: 'Leads delivery on citations and publications, and runs our public Fiverr profile.',
+  },
+  { name: 'Pearl', role: 'Research team', note: 'Citation analysis and reference checks.' },
+  { name: 'Cxprt', role: 'Research team', note: 'Manuscript preparation and publication support.' },
+];
+
+const REVIEW_SOURCES = [
+  {
+    name: 'Afeni Tobi',
+    role: 'Deputy CEO — our own Fiverr profile',
+    rating: '5.0',
+    count: '21 reviews, all five stars',
+    href: 'https://www.fiverr.com/afenit/write-and-publish-esearch-article-in-google-scholar-scopus-jounals',
+    reviews: [
+      {
+        name: 'Tom',
+        place: 'United Kingdom',
+        when: '1 month ago',
+        repeated: false,
+        text: 'Afeni was responsive, understood the requirements, and demonstrated a strong commitment to quality. I highly recommend this seller to anyone looking for reliable and professional service. I would gladly work with her again!',
+      },
+      {
+        name: 's_jay91',
+        place: 'United States',
+        when: '2 months ago',
+        repeated: false,
+        text: "Afeni is very professional, understanding, and delivers high-quality work. I'm really glad I found Afeni and truly appreciate the excellent service. Highly recommended!",
+      },
+      {
+        name: 'kenkenif6',
+        place: 'United Kingdom',
+        when: '2 months ago',
+        repeated: false,
+        text: 'Good service and fast delivery. We will work again for sure.',
+      },
+      {
+        name: 'Tom',
+        place: 'United Kingdom',
+        when: '2 months ago',
+        repeated: true,
+        text: 'great work, fast delivery and very polite',
+      },
+      {
+        name: 'gan_lo',
+        place: 'United States',
+        when: '3 months ago',
+        repeated: false,
+        text: 'Great job!',
+      },
+    ],
+  },
+  {
+    name: 'Digitaldynamo',
+    role: "Our mentor's profile — used with his permission",
+    rating: '4.8',
+    count: '192 client reviews',
+    href: 'https://www.fiverr.com/kaysales4k',
+    reviews: [
+      {
+        name: 'Mohamed C.',
+        place: 'Morocco',
+        when: '1 month ago',
+        repeated: false,
+        text: 'Excellent experience! The service exceeded my expectations. Highly professional, very responsive, and cooperative throughout the entire process. Communication was smooth, delivery was excellent, and the overall collaboration was outstanding. I highly recommend this freelancer and would be delighted to work with them again!',
+      },
+      {
+        name: 'Jarima30',
+        place: 'United States',
+        when: '1 month ago',
+        repeated: false,
+        text: 'Good work.',
+      },
+    ],
+  },
 ];
 
 const REVIEWS = {
-  fiverr:
-    'https://www.fiverr.com/afenit/write-and-publish-esearch-article-in-google-scholar-scopus-jounals',
   whatsapp: 'https://wa.me/447479811823',
-  phone: '+44 7479 11823',
+  phone: '+44 7479 811823',
 };
 
 const VALUES = [
   { title: 'Integrity first', body: 'No guaranteed citations, no fabricated references, no gift authorship. Ever. Our work is auditable and follows COPE guidance.' },
   { title: 'Evidence, not theatre', body: 'Every recommendation is tied to data you can check: reference context, index coverage, citation trajectories.' },
-  { title: 'Global by default', body: 'Multilingual editors, regional index expertise and partnerships across 86 countries.' },
+  { title: 'Global by default', body: 'Multilingual editors and regional index expertise.' },
   { title: 'Built for researchers', body: 'Clear prices, named editors, and timelines that respect a submission window.' },
 ];
 
@@ -380,7 +467,7 @@ function About() {
           </p>
           <p>
             Our editors, bibliometricians and publication specialists work with authors, laboratories, universities and
-            independent scholars in 86 countries. Every mandate starts with the same question: what would make this
+            independent scholars. Every mandate starts with the same question: what would make this
             research easier to find, easier to trust and easier to cite — honestly?
           </p>
           <div className="values">
@@ -480,7 +567,7 @@ function Publications() {
           </h2>
         </div>
         <p className="section__note">
-          Original research from the CITENOVA journal programme. Open access, DOI-registered, and free to cite.
+          Published papers with a live DOI. Each card opens the publisher record so you can check the journal, the pages and the date.
         </p>
       </header>
 
@@ -505,12 +592,12 @@ function Publications() {
                   <dd>{pub.doi}</dd>
                 </div>
                 <div>
-                  <dt>Citations</dt>
-                  <dd>{[94, 61, 47][i]}</dd>
+                  <dt>Journal</dt>
+                  <dd>{pub.journal}</dd>
                 </div>
               </dl>
-              <a className="link" href="#contact" onClick={(e) => { e.preventDefault(); scrollToId('contact'); }}>
-                View research <Arrow />
+              <a className="link" href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer">
+                View on publisher <Arrow />
               </a>
             </div>
           </article>
@@ -622,14 +709,65 @@ function Team() {
           </article>
         ))}
       </div>
+      <div className="team__reviews">
+        {REVIEW_SOURCES.map((r) => (
+          <a className="team__review" key={r.href} href={r.href} target="_blank" rel="noreferrer noopener">
+            <span>
+              <strong>
+                {r.rating} on Fiverr · {r.name}
+              </strong>
+              <small>{r.count}</small>
+              <small>{r.role}</small>
+            </span>
+            <Arrow />
+          </a>
+        ))}
+      </div>
+      <div className="team__quotes">
+        {REVIEW_SOURCES.map((s) => (
+          <section key={s.href} aria-label={`Reviews: ${s.name}`}>
+            <h3>
+              {s.name} · {s.rating} · {s.count}
+            </h3>
+            <p className="reviewgroup__note">{s.role}</p>
+            <div className="quotes">
+              {s.reviews.map((r, i) => (
+                <article className="quote" key={`${r.name}-${i}`}>
+                  <p className="reviewgroup__stars" aria-label="5 out of 5 stars">
+                    ★★★★★
+                  </p>
+                  <p>“{r.text}”</p>
+                  <footer>
+                    <span className="quote__avatar" aria-hidden="true">
+                      {r.name[0]}
+                    </span>
+                    <span>
+                      <strong>
+                        {r.name}
+                        {r.repeated ? ' · repeated client' : ''}
+                      </strong>
+                      <small>
+                        {r.place} · {r.when}
+                      </small>
+                    </span>
+                  </footer>
+                </article>
+              ))}
+            </div>
+            <a className="link" href={s.href} target="_blank" rel="noreferrer noopener">
+              Check these reviews on Fiverr <Arrow />
+            </a>
+          </section>
+        ))}
+      </div>
       <div className="team__contact">
         <p>
-          <strong>Real reviews, not written by us.</strong> The quotes that were on this page were not from real
-          clients, so we removed them. You can read our public client reviews on Fiverr. To speak to a person, message
-          our chief executive, Allen Thursthorn, on WhatsApp: {REVIEWS.phone}.
+          <strong>Real reviews, not written by us.</strong> Every review above is copied from Fiverr. Open the profile
+          to check it. To speak to a person, message our chief executive, Allen Thursthorn, on WhatsApp:{' '}
+          {REVIEWS.phone}.
         </p>
         <div className="team__actions">
-          <a className="btn btn--accent btn--sm" href={REVIEWS.fiverr} target="_blank" rel="noreferrer noopener">
+          <a className="btn btn--accent btn--sm" href={REVIEW_SOURCES[0].href} target="_blank" rel="noreferrer noopener">
             Fiverr reviews <Arrow />
           </a>
           <a className="btn btn--ghost btn--sm" href={REVIEWS.whatsapp} target="_blank" rel="noreferrer noopener">
@@ -691,7 +829,7 @@ function Contact() {
             <Mail size={16} aria-hidden="true" /> hello@citenova.org
           </li>
           <li>
-            <Phone size={16} aria-hidden="true" /> +44 20 7946 0812
+            <Phone size={16} aria-hidden="true" /> {REVIEWS.phone}
           </li>
           <li>
             <MapPin size={16} aria-hidden="true" /> 14 Clerkenwell Green, London EC1R 0DP

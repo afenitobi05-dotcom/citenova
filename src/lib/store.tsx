@@ -172,18 +172,18 @@ function seed(): Db {
       abstract:
         'We coded 6,100 citing sentences in five regional epidemiology journals to measure citation context and self-citation patterns, and to test whether index coverage predicts citation diversity.',
       keywords: 'citation context, epidemiology, index coverage',
-      doi: '10.55421/cn.2026.0401',
+      doi: '',
       fileName: 'mokoena-citation-practice.pdf',
       fileId: 'MS-DEMO0000002',
       fileHash: 'a71b',
-      status: 'published',
+      status: 'in_review',
       createdAt: daysAgo(150),
       updatedAt: daysAgo(40),
       events: [
         { at: daysAgo(150), note: 'Manuscript submitted.', by: 'Author' },
         { at: daysAgo(120), note: 'Peer review complete; minor revision requested.', by: 'Sofia Marchetti' },
         { at: daysAgo(60), note: 'Revision accepted.', by: 'Sofia Marchetti' },
-        { at: daysAgo(40), note: 'Published with DOI 10.55421/cn.2026.0401.', by: 'Editorial' },
+        { at: daysAgo(40), note: 'Revision accepted. Awaiting production.', by: 'Editorial' },
       ],
     },
     {
@@ -211,7 +211,7 @@ function seed(): Db {
     },
   ]
   const citations: CitationRequest[] = [
-    { id: 'c-1', ref: 'CNC-2291', userId: 'u-author', name: 'Dr. Naledi Mokoena', email: 'author@citenova.org', institution: 'University of Cape Town', publicationTitle: 'Citation Practice in African Epidemiology Journals', doi: '10.55421/cn.2026.0401', services: ['Citation Analysis', 'Citation Tracking'], notes: 'We want to know which indexes cover the paper and who is citing it outside the region.', status: 'in_progress', createdAt: daysAgo(22) },
+    { id: 'c-1', ref: 'CNC-2291', userId: 'u-author', name: 'Dr. Naledi Mokoena', email: 'author@citenova.org', institution: 'University of Cape Town', publicationTitle: 'Citation Practice in African Epidemiology Journals', doi: '', services: ['Citation Analysis', 'Citation Tracking'], notes: 'We want to know which indexes cover the paper and who is citing it outside the region.', status: 'in_progress', createdAt: daysAgo(22) },
     { id: 'c-2', ref: 'CNC-2268', userId: 'u-author', name: 'Dr. Naledi Mokoena', email: 'author@citenova.org', institution: 'University of Cape Town', publicationTitle: 'Heat, Housing and Health', doi: '', services: ['Academic Reference Verification'], notes: 'Reference list needs checking before submission. 68 references, mixed styles.', status: 'delivered', createdAt: daysAgo(58) },
   ]
   const orders: Order[] = [

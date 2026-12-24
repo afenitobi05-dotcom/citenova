@@ -10,7 +10,7 @@ import { ContactForm } from '../components/ContactForm'
 import { Nav } from '../components/Nav'
 import { PublicationCover } from '../components/PublicationCover'
 import { ServiceRow } from '../components/ServiceRow'
-import { ABOUT, COLLABORATION, HOME, PARTNERS, PROCESS, REVIEWS, SERVICES, SITE, TEAM, faqHighlights } from '../data'
+import { ABOUT, COLLABORATION, HOME, PARTNERS, PROCESS, REVIEWS, REVIEW_SOURCES, SERVICES, SITE, TEAM, faqHighlights } from '../data'
 import { useSite, shortDate } from '../lib/store'
 import { useDocumentTitle } from '../lib/storage'
 
@@ -304,20 +304,33 @@ function Testimony() {
     <section id="testimonials" aria-labelledby="testimony-title" className="grid scroll-mt-4 gap-2 lg:grid-cols-[1fr_1.4fr]">
       <Card className="flex flex-col justify-between gap-8 p-6 sm:p-8">
         <Title id="testimony-title" lines={HOME.testimonyTitle} align="left" />
-        <div className="grid gap-6">
-          <p className="max-w-[22rem] text-[15px] text-muted">
-            We do not write our own reviews. The testimonials that used to sit here were not from real clients, so we
-            removed them. Read our public client reviews on Fiverr, or message the chief executive on WhatsApp.
+        <div className="grid gap-5">
+          <p className="max-w-[23rem] text-[15px] text-muted">
+            These reviews are copied from Fiverr. We did not write them. Each card says who wrote it, and the link
+            opens the public page where you can check it.
           </p>
+          <ul className="grid gap-2">
+            {REVIEW_SOURCES.map((r) => (
+              <li key={r.href}>
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group flex items-center justify-between gap-4 rounded-[14px] border border-line px-4 py-3 hov:border-ink/30"
+                >
+                  <span className="grid">
+                    <span className="text-[14px] font-medium">
+                      {r.rating} on Fiverr · {r.name}
+                    </span>
+                    <span className="text-[13px] text-muted">{r.count}</span>
+                    <span className="text-[12px] text-muted">{r.role}</span>
+                  </span>
+                  <ArrowUpRight className="size-4 shrink-0 text-muted" aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
           <div className="flex flex-wrap gap-2">
-            <a
-              className={buttonClass('accent', 'sm')}
-              href={REVIEWS.fiverr}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              Fiverr reviews <ArrowUpRight className="size-4" aria-hidden />
-            </a>
             <a
               className={buttonClass('outline', 'sm')}
               href={REVIEWS.whatsapp}
@@ -339,6 +352,39 @@ function Testimony() {
             </li>
           ))}
         </ul>
+      </Card>
+      <Card className="grid gap-8 p-6 sm:p-10 lg:col-span-2 md:grid-cols-2">
+        {REVIEW_SOURCES.map((s) => (
+          <section key={s.href} aria-label={`Reviews: ${s.name}`}>
+            <p className="caps text-muted">{s.role}</p>
+            <p className="mt-2 text-[15px]">
+              <span className="font-medium">{s.name}</span> · {s.rating} · {s.count}
+            </p>
+            <ul className="mt-4 grid gap-3">
+              {s.reviews.map((r, i) => (
+                <li key={`${r.name}-${i}`} className="rounded-[14px] border border-line p-4">
+                  <p className="text-[12px] tracking-[0.14em] text-accent-deep" aria-label="5 out of 5 stars">
+                    ★★★★★
+                  </p>
+                  <p className="mt-2 text-[14.5px] leading-relaxed">“{r.text}”</p>
+                  <p className="mt-3 text-[13px] text-muted">
+                    <span className="font-medium text-ink">{r.name}</span> · {r.place} · {r.when}
+                    {r.repeated && <span className="ml-2 rounded-full border border-line-strong px-2 py-0.5 text-[11px]">Repeated client</span>}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium hov:underline"
+            >
+              Check these reviews on Fiverr
+              <ArrowUpRight className="size-4" aria-hidden />
+            </a>
+          </section>
+        ))}
       </Card>
     </section>
   )
