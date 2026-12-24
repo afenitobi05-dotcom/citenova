@@ -235,7 +235,7 @@ export function Checkout() {
             <Checkbox
               label={
                 <>
-                  I accept the <Link to="/terms" className="underline">service terms</Link> and the integrity policy: no guaranteed citations and no purchased authorship.
+                  I accept the <Link to="/terms" className="underline">service terms</Link> and the integrity policy: no bought citations and no purchased authorship.
                 </>
               }
               checked={values.terms}

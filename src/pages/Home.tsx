@@ -8,10 +8,8 @@ import { Card } from '../components/Card'
 import { Marquee } from '../components/Content'
 import { ContactForm } from '../components/ContactForm'
 import { Nav } from '../components/Nav'
-import { PublicationCover } from '../components/PublicationCover'
 import { ServiceRow } from '../components/ServiceRow'
 import { ABOUT, COLLABORATION, HOME, PARTNERS, PROCESS, REVIEWS, REVIEW_SOURCES, SERVICES, SITE, TEAM, faqHighlights } from '../data'
-import { useSite, shortDate } from '../lib/store'
 import { useDocumentTitle } from '../lib/storage'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -160,73 +158,6 @@ function Services() {
           </li>
         ))}
       </ul>
-    </section>
-  )
-}
-
-function Publications() {
-  const { publications } = useSite()
-  const [lead, ...rest] = publications
-  return (
-    <section id="publications" aria-labelledby="pubs-title" className="grid scroll-mt-4 gap-2">
-      <Card className="flex flex-wrap items-end justify-between gap-6 p-6 sm:p-8">
-        <Title id="pubs-title" lines={HOME.workTitle} align="left" size="lg" />
-        <ArrowLink to="/publications">All publications</ArrowLink>
-      </Card>
-      <div className="grid gap-2 lg:grid-cols-[1.05fr_0.95fr]">
-        <Reveal className="h-full">
-          <Card as="article" className="group flex h-full flex-col p-6 sm:p-8">
-            <div className="overflow-hidden rounded-[var(--radius-card-sm)]">
-              <PublicationCover cover={lead.cover} className="transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hov:scale-[1.03]" />
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-2">
-              <Badge tone="accent">{lead.category}</Badge>
-              <span className="caps text-muted">{shortDate(lead.published)}</span>
-            </div>
-            <h3 className="mt-4 text-[clamp(1.5rem,1.2rem+1.2vw,2.2rem)] leading-[1.05] font-medium tracking-[-0.04em]">
-              <Link to={`/publications/${lead.slug}`} className="hov:underline hov:decoration-accent-deep hov:decoration-2 hov:underline-offset-4">
-                {lead.title}
-              </Link>
-            </h3>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">{lead.abstract}</p>
-            <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
-              <div className="text-[13px] text-muted">
-                <p className="text-ink">{lead.authors.join(', ')}</p>
-                <p className="mt-1 tabular-nums">DOI {lead.doi}</p>
-              </div>
-              <ArrowLink to={`/publications/${lead.slug}`} size="sm">
-                View research
-              </ArrowLink>
-            </div>
-          </Card>
-        </Reveal>
-        <ul className="grid gap-2">
-          {rest.slice(0, 3).map((p, i) => (
-            <li key={p.slug} className="h-full">
-              <Reveal delay={i * 0.06} className="h-full">
-                <Link to={`/publications/${p.slug}`} className="group flex h-full gap-5 rounded-[var(--radius-card)] bg-card p-5 transition-colors hov:bg-accent sm:p-6">
-                  <div className="hidden w-28 shrink-0 self-start overflow-hidden rounded-[14px] sm:block">
-                    <PublicationCover cover={p.cover} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="caps flex flex-wrap items-center gap-2 text-muted">
-                      <span>{p.category}</span>
-                      <span aria-hidden>·</span>
-                      <span className="tabular-nums">{shortDate(p.published)}</span>
-                    </p>
-                    <h3 className="mt-2 text-[clamp(1.1rem,1rem+0.5vw,1.4rem)] leading-[1.15] font-medium tracking-[-0.03em]">{p.title}</h3>
-                    <p className="mt-2 line-clamp-2 text-[13.5px] text-muted group-hov:text-ink/70">{p.authors.join(', ')}</p>
-                    <p className="mt-3 flex items-center gap-1 text-[13px] font-medium">
-                      View research
-                      <ArrowUpRight className="size-4 transition-transform duration-[var(--duration-base)] group-hov:translate-x-0.5 group-hov:-translate-y-0.5" aria-hidden />
-                    </p>
-                  </div>
-                </Link>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   )
 }
@@ -444,7 +375,6 @@ export function Home() {
       <Hero />
       <About />
       <Services />
-      <Publications />
       <Process />
       <Collaboration />
       <Testimony />

@@ -18,7 +18,7 @@ export function Cite() {
         intro="Ask for a citation profile, reference audit or tracking set-up. An analyst scopes the work, quotes a fixed price and confirms the timeline before anything starts."
         aside={
           <div className="mt-6 flex flex-wrap gap-2">
-            <Badge tone="accent">No guaranteed citations</Badge>
+            <Badge tone="accent">Real citations only</Badge>
             <Badge tone="outline">Written report</Badge>
           </div>
         }

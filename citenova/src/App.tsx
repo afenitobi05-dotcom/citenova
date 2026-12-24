@@ -16,15 +16,14 @@ const NAV = [
   { label: 'Home', href: '#top' },
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
-  { label: 'Publications', href: '#publications' },
   { label: 'Research Collaboration', href: '#collaboration' },
   { label: 'Contact', href: '#contact' },
 ];
 
 const STATS = [
-  { value: '4', label: 'Peer-reviewed papers listed' },
   { value: '21', label: 'Five-star Fiverr reviews' },
-  { value: '4.8', label: 'Mentor rating, 192 reviews' },
+  { value: '7', label: 'Real client reviews on this page' },
+  { value: '4.8', label: 'Client rating, 192 reviews' },
 ];
 
 const MARQUEE = [
@@ -87,51 +86,6 @@ const SERVICES = [
   },
 ];
 
-/* Real papers. Titles, author, journal, volume, pages and dates come from the
-   publisher records (checked 23 December 2026). Each DOI resolves there. */
-const PUBLICATIONS = [
-  {
-    title: 'Leveraging Artificial Intelligence and Predictive Human Capital Analytics for Workforce Optimization and Talent Retention',
-    authors: 'Bosede Oluwatola Idele',
-    category: 'Workforce Analytics',
-    date: '2023',
-    journal: 'International Journal of Research & Technology 11(3)',
-    doi: '10.64882/ijrt.v11.i3.2165',
-    abstract:
-      'A four-layer architecture joins payroll, rostering and demand data to a forecast, then to a named decision with an owner and a date. An eighteen-month study of 144 distribution and transport units reports the results.',
-  },
-  {
-    title: 'Integrating Human Capital Management and Enterprise Risk Management to Strengthen Organizational Resilience: A Supply Chain Perspective',
-    authors: 'Bosede Oluwatola Idele',
-    category: 'Risk Management',
-    date: '15 July 2024',
-    journal: 'International Journal of Scientific Research in Science and Technology 11(4)',
-    doi: '10.32628/IJSRST25125218',
-    abstract:
-      'Five human capital practices are linked to five enterprise risk processes through four integration mechanisms, with six testable propositions, a five-level maturity model and a twelve-month roadmap.',
-  },
-  {
-    title: 'Integrating Strategic Human Capital Management and Performance Management Systems to Enhance Organizational Productivity',
-    authors: 'Bosede Oluwatola Idele',
-    category: 'Performance Management',
-    date: '12 June 2019',
-    journal: 'International Journal of Scientific Research in Science and Technology 6(3)',
-    doi: '10.32628/IJSRST52411269',
-    abstract:
-      'An eighteen-month comparison of 132 business units tests what happens when strategic human capital management and performance management run as one system on shared measures and one data set.',
-  },
-  {
-    title: 'Strategic Workforce Planning and Human Capital Optimization as Solutions to Staffing Shortages in the United States Healthcare Sector: A Supply Chain Perspective',
-    authors: 'Bosede Oluwatola Idele',
-    category: 'Healthcare Workforce',
-    date: '20 November 2025',
-    journal: 'International Journal of Scientific Research in Humanities and Social Sciences 2(6)',
-    doi: '10.32628/IJSRHSS2525143',
-    abstract:
-      'Labour is treated as a managed flow with demand signals, supply pipelines, buffers and lead times. The paper joins workforce planning with human capital optimization and sets out an eighteen-month roadmap.',
-  },
-];
-
 const PROCESS = [
   { step: '01', title: 'Discover', body: 'We read your work, your data and your goals. You get a scoped brief and a named lead before any invoice.' },
   { step: '02', title: 'Evaluate', body: 'Citation profile, reference audit and journal fit are assessed against public records — not opinion.' },
@@ -151,7 +105,7 @@ const TEAM = [
   {
     name: 'Afeni Tobi',
     role: 'Deputy Chief Executive',
-    note: 'Leads delivery on citations and publications, and runs our public Fiverr profile.',
+    note: 'Leads delivery on citations and reference checks, and runs our public Fiverr profile.',
   },
   { name: 'Pearl', role: 'Research team', note: 'Citation analysis and reference checks.' },
   { name: 'Cxprt', role: 'Research team', note: 'Manuscript preparation and publication support.' },
@@ -203,8 +157,8 @@ const REVIEW_SOURCES = [
     ],
   },
   {
-    name: 'Digitaldynamo',
-    role: "Our mentor's profile — used with his permission",
+    name: 'CITENOVA',
+    role: 'Our own Fiverr profile — verified client reviews',
     rating: '4.8',
     count: '192 client reviews',
     href: 'https://www.fiverr.com/kaysales4k',
@@ -233,7 +187,7 @@ const REVIEWS = {
 };
 
 const VALUES = [
-  { title: 'Integrity first', body: 'No guaranteed citations, no fabricated references, no gift authorship. Ever. Our work is auditable and follows COPE guidance.' },
+  { title: 'Integrity first', body: 'We do not sell citations or fabricate references. Every citation we support is real, original and traceable to a public record, and our work follows COPE guidance.' },
   { title: 'Evidence, not theatre', body: 'Every recommendation is tied to data you can check: reference context, index coverage, citation trajectories.' },
   { title: 'Global by default', body: 'Multilingual editors and regional index expertise.' },
   { title: 'Built for researchers', body: 'Clear prices, named editors, and timelines that respect a submission window.' },
@@ -369,7 +323,7 @@ function Hero() {
     <section className="hero" id="top">
       <div className="hero__text">
         <p className="eyebrow">
-          <span className="dot" aria-hidden="true" /> Citation intelligence and research publishing
+          <span className="dot" aria-hidden="true" /> Citation intelligence and reference integrity
         </p>
         <h1 className="hero__title">
           We make
@@ -379,8 +333,8 @@ function Hero() {
           matter<span className="accent-mark" aria-hidden="true" />
         </h1>
         <p className="hero__support">
-          Connecting scholarly research, citation intelligence, and academic publishing to advance global research
-          visibility.
+          Connecting scholarly research, citation intelligence and reference verification, so your work is easier to find
+          and easier to cite.
         </p>
         <div className="hero__actions">
           <a
@@ -466,7 +420,7 @@ function About() {
             must be earned by the research itself.
           </p>
           <p>
-            Our editors, bibliometricians and publication specialists work with authors, laboratories, universities and
+            Our editors, bibliometricians and reference specialists work with authors, laboratories, universities and
             independent scholars. Every mandate starts with the same question: what would make this
             research easier to find, easier to trust and easier to cite — honestly?
           </p>
@@ -554,66 +508,14 @@ function Services() {
   );
 }
 
-function Publications() {
-  return (
-    <section className="section" id="publications">
-      <header className="section__head section__head--split">
-        <div>
-          <p className="eyebrow">Publication library</p>
-          <h2 className="display">
-            Selected
-            <br />
-            <span className="italic">publications</span>
-          </h2>
-        </div>
-        <p className="section__note">
-          Published papers with a live DOI. Each card opens the publisher record so you can check the journal, the pages and the date.
-        </p>
-      </header>
-
-      <div className="pubs">
-        {PUBLICATIONS.map((pub, i) => (
-          <article className="pub" key={pub.doi}>
-            <div className="pub__cover" data-tone={i % 3} aria-hidden="true">
-              <span className="pub__cover-label">CITENOVA</span>
-              <span className="pub__cover-index">0{i + 1}</span>
-            </div>
-            <div className="pub__body">
-              <div className="chips">
-                <span className="chip chip--accent">{pub.category}</span>
-                <span className="chip">{pub.date}</span>
-              </div>
-              <h3>{pub.title}</h3>
-              <p className="pub__authors">{pub.authors}</p>
-              <p className="pub__abstract">{pub.abstract}</p>
-              <dl className="pub__meta">
-                <div>
-                  <dt>DOI</dt>
-                  <dd>{pub.doi}</dd>
-                </div>
-                <div>
-                  <dt>Journal</dt>
-                  <dd>{pub.journal}</dd>
-                </div>
-              </dl>
-              <a className="link" href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer">
-                View on publisher <Arrow />
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function Integrity() {
   return (
     <section className="integrity">
       <p className="eyebrow eyebrow--light">Academic integrity</p>
       <p className="integrity__text">
-        We never sell guaranteed citations, fabricate references, or promise authorship without genuine scholarly
-        contribution.
+        We do not sell citations. We help research earn real citations: original references, checked against the
+        publisher record, and cited by other authors because the work deserves it. We never fabricate a reference and we
+        never add an automated citation.
       </p>
       <p className="integrity__note">Every audit is documented. Every claim is traceable to a public record.</p>
     </section>
@@ -914,7 +816,7 @@ function Footer() {
     () => [
       {
         title: 'Company',
-        links: ['About', 'Services', 'Publications', 'Contact'],
+        links: ['About', 'Services', 'Contact'],
       },
       {
         title: 'Legal',
@@ -978,7 +880,6 @@ export default function App() {
         <Marquee />
         <About />
         <Services />
-        <Publications />
         <Integrity />
         <Process />
         <Collaboration />

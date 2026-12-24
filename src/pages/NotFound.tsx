@@ -23,8 +23,8 @@ export function NotFound() {
               <ButtonLink to="/" variant="accent" size="lg">
                 Back to home
               </ButtonLink>
-              <ArrowLink to="/publications" size="sm">
-                Publication library
+              <ArrowLink to="/services" size="sm">
+                Our services
               </ArrowLink>
             </div>
           </div>

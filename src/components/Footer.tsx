@@ -138,7 +138,7 @@ export function Footer() {
         </p>
         <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-white/12 pt-5 text-sm text-night-muted sm:flex-row sm:items-center">
           <span>{FOOTER.legal}</span>
-          <span className="max-w-md text-right text-xs leading-snug">{SITE.tagline} No guaranteed citations. No fabricated references.</span>
+          <span className="max-w-md text-right text-xs leading-snug">{SITE.tagline} We do not sell citations. Every citation we support is real.</span>
         </div>
       </Card>
     </footer>

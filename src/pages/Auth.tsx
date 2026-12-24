@@ -46,7 +46,7 @@ export function Auth({ mode }: { mode: 'login' | 'register' }) {
             ))}
           </ul>
           <p className="text-[13px] text-ink/70">
-            {SITE.tagline} No guaranteed citations. No fabricated references.
+            {SITE.tagline} We do not sell citations. Every citation we support is real.
           </p>
         </Card>
       </div>

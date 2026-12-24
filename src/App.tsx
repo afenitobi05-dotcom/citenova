@@ -17,8 +17,6 @@ import { Editorial } from './pages/Editorial'
 import { Home } from './pages/Home'
 import { Privacy, Terms } from './pages/Legal'
 import { NotFound } from './pages/NotFound'
-import { Publication } from './pages/Publication'
-import { Publications } from './pages/Publications'
 import { Services } from './pages/Services'
 import { Submit } from './pages/Submit'
 
@@ -55,8 +53,6 @@ function Pages() {
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="services" element={<Services />} />
-          <Route path="publications" element={<Publications />} />
-          <Route path="publications/:slug" element={<Publication />} />
           <Route path="collaboration" element={<Collaboration />} />
           <Route path="contact" element={<Contact />} />
           <Route path="submit" element={<Submit />} />

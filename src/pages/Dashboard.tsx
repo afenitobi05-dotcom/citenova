@@ -154,7 +154,6 @@ export function Dashboard() {
                     <Button size="sm" variant="outline" icon={<Download className="size-4" />} onClick={() => void download(s.fileId)}>
                       Manuscript
                     </Button>
-                    {s.status === 'published' && <ButtonLink to={`/publications/${s.id}`} size="sm" variant="solid">View record</ButtonLink>}
                   </div>
                 </div>
                 <details className="group mt-5 border-t border-line pt-4">

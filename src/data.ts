@@ -22,7 +22,6 @@ export const NAV = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
-  { label: 'Publications', to: '/publications' },
   { label: 'Research Collaboration', to: '/collaboration' },
   { label: 'Contact', to: '/contact' },
 ]
@@ -31,7 +30,6 @@ export const MENU = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
-  { label: 'Publications', to: '/publications' },
   { label: 'Research Collaboration', to: '/collaboration' },
   { label: 'Contact', to: '/contact' },
   { label: 'Submit research', to: '/submit' },
@@ -74,7 +72,7 @@ export const HOME = {
     action: 'Start a conversation',
   },
   integrity:
-    'We never sell guaranteed citations, fabricate references, or promise authorship without genuine scholarly contribution.',
+    'We do not sell citations. We help research earn real citations: original references, checked against the publisher record, and cited by other authors because the work deserves it. We never fabricate a reference and we never add an automated citation.',
 }
 
 /** Partner institutions and indexers shown in the scrolling strip. */
@@ -98,12 +96,12 @@ export const ABOUT = {
     'CITENOVA is an international research organisation working where scholarly publishing, citation science and research communication meet.',
   body: [
     'We help researchers turn solid work into visible work: reliable citation analysis, verified reference lists, careful editorial support and long-term citation tracking. Nothing about that involves shortcuts. Citations must be earned by the research itself.',
-    'Our editors, bibliometricians and publication specialists work with authors, laboratories, universities and independent scholars. We collaborate on projects only where authorship reflects real contribution.',
+    'Our editors, bibliometricians and reference specialists work with authors, laboratories, universities and independent scholars. We collaborate on projects only where authorship reflects real contribution.',
     'Every mandate starts with the same question: what would make this research easier to find, easier to trust and easier to cite — honestly?',
   ],
   image: 'archive' as ImageKey,
   values: [
-    { title: 'Integrity first', body: 'No guaranteed citations, no fabricated references, no gift authorship. Ever. Our work is auditable and follows COPE guidance.' },
+    { title: 'Integrity first', body: 'We do not sell citations or fabricate references. Every citation we support is real, original and traceable to a public record, and our work follows COPE guidance.' },
     { title: 'Evidence, not theatre', body: 'Every recommendation is tied to data you can check: reference context, index coverage, citation trajectories.' },
     { title: 'Global by default', body: 'Multilingual editors and regional index expertise.' },
     { title: 'Built for researchers', body: 'Clear prices, named editors, and timelines that respect a submission window.' },
@@ -334,7 +332,7 @@ export const TEAM = [
   {
     name: 'Afeni Tobi',
     role: 'Deputy Chief Executive',
-    note: 'Leads delivery on citations and publications, and runs our public Fiverr profile.',
+    note: 'Leads delivery on citations and reference checks, and runs our public Fiverr profile.',
   },
   { name: 'Pearl', role: 'Research team', note: 'Citation analysis and reference checks.' },
   { name: 'Cxprt', role: 'Research team', note: 'Manuscript preparation and publication support.' },
@@ -391,8 +389,8 @@ export const REVIEW_SOURCES = [
     ],
   },
   {
-    name: 'Digitaldynamo',
-    role: "Our mentor's profile — used with his permission",
+    name: 'CITENOVA',
+    role: 'Our own Fiverr profile — verified client reviews',
     rating: '4.8',
     count: '192 client reviews',
     href: 'https://www.fiverr.com/kaysales4k',
@@ -557,11 +555,11 @@ export const SUBMISSION_STATUS: Record<string, { label: string; tone: 'neutral' 
 }
 
 export const FOOTER = {
-  newsletter: { title: 'Research notes', body: 'One email a month: new publications, index changes and open calls. No marketing.' },
+  newsletter: { title: 'Research notes', body: 'One email a month: citation reports, index changes and open calls. No marketing.' },
   legal: `© ${new Date().getFullYear()} CITENOVA Research Ltd. Registered in England and Wales.`,
   columns: [
-    { title: 'Organisation', links: [{ label: 'About', to: '/about' }, { label: 'Services', to: '/services' }, { label: 'Publications', to: '/publications' }, { label: 'Research collaboration', to: '/collaboration' }, { label: 'Contact', to: '/contact' }] },
+    { title: 'Organisation', links: [{ label: 'About', to: '/about' }, { label: 'Services', to: '/services' }, { label: 'Research collaboration', to: '/collaboration' }, { label: 'Contact', to: '/contact' }] },
     { title: 'For researchers', links: [{ label: 'Submit research', to: '/submit' }, { label: 'Citation analysis', to: '/cite' }, { label: 'Pricing and payment', to: '/services#pricing' }, { label: 'Author dashboard', to: '/dashboard' }, { label: 'Editorial dashboard', to: '/editorial' }] },
-    { title: 'Legal', links: [{ label: 'Privacy policy', to: '/privacy' }, { label: 'Terms and conditions', to: '/terms' }, { label: 'Publication ethics', to: '/terms#ethics' }, { label: 'Admin', to: '/admin' }] },
+    { title: 'Legal', links: [{ label: 'Privacy policy', to: '/privacy' }, { label: 'Terms and conditions', to: '/terms' }, { label: 'Research ethics', to: '/terms#ethics' }, { label: 'Admin', to: '/admin' }] },
   ],
 }
