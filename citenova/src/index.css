@@ -41,7 +41,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--canvas);
+  background: radial-gradient(120% 80% at 82% -10%, #f2f2ec 0%, rgb(242 242 236 / 0) 60%), var(--canvas);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -105,6 +106,7 @@ button {
 }
 
 .eyebrow {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -283,12 +285,26 @@ button {
   gap: 10px;
 }
 
-.logo__mark {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  background: var(--accent-deep);
-  transform: rotate(45deg);
+.logo__badge {
+  display: block;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  box-shadow: 0 6px 18px -10px rgb(8 8 8 / 0.7);
+  transition: transform 0.4s var(--ease);
+}
+
+.logo:hover .logo__badge {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.logo__badge--invert {
+  box-shadow: 0 0 0 1px #2c2c28;
+}
+
+.logo__lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .logo__word {
@@ -475,7 +491,7 @@ button {
 .stats {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   margin-top: clamp(32px, 5vw, 60px);
   border-top: 1px solid var(--line-strong);
@@ -485,7 +501,12 @@ button {
   display: flex;
   flex-direction: column-reverse;
   gap: 4px;
-  padding: 22px 0;
+  padding: 22px 24px 22px 0;
+  border-right: 1px solid var(--line);
+}
+
+.stat:last-child {
+  border-right: 0;
 }
 
 .stat dt {
@@ -550,6 +571,97 @@ button {
   }
 }
 
+/* ---------- index coverage ---------- */
+
+.indexed {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 44px) clamp(18px, 4vw, 48px) 0;
+}
+
+.indexed__panel {
+  display: grid;
+  gap: 22px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, #fff 0%, var(--soft) 100%);
+}
+
+.indexed__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+
+.indexed__head .eyebrow {
+  margin-bottom: 0;
+}
+
+.indexed__note {
+  max-width: 46ch;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.indexed__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.indexed__item {
+  display: grid;
+  gap: 4px;
+  padding: 18px 16px;
+  background: var(--card);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.indexed__item:hover {
+  background: var(--night);
+  color: #fff;
+}
+
+.indexed__item:hover .indexed__glyph {
+  color: var(--accent);
+}
+
+.indexed__item:hover small {
+  color: #a3a39c;
+}
+
+.indexed__glyph {
+  color: var(--ink);
+  transition: color 0.3s var(--ease);
+}
+
+.indexed__glyph svg {
+  display: block;
+}
+
+.indexed__name {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.indexed__item small {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+}
+
 /* ---------- sections ---------- */
 
 .section {
@@ -571,6 +683,14 @@ button {
 
 .section__head {
   margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.section__head::after {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-top: clamp(20px, 3vw, 32px);
+  background: linear-gradient(90deg, var(--line-strong) 0%, rgb(199 199 193 / 0) 70%);
 }
 
 .section__head--split {
@@ -663,6 +783,11 @@ button {
 
 .service {
   border-bottom: 1px solid var(--line-strong);
+  transition: background 0.3s var(--ease);
+}
+
+.service:hover {
+  background: rgb(255 255 255 / 0.45);
 }
 
 .service__trigger {
@@ -1459,6 +1584,10 @@ button {
   .footer__top {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
+
+  .indexed__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
@@ -1494,5 +1623,9 @@ button {
 
   .collab {
     border-radius: 28px;
+  }
+
+  .indexed__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

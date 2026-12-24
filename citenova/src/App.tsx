@@ -16,6 +16,7 @@ const NAV = [
   { label: 'Home', href: '#top' },
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
+  { label: 'Indexes', href: '#indexes' },
   { label: 'Research Collaboration', href: '#collaboration' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -222,6 +223,26 @@ function Arrow() {
   return <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />;
 }
 
+/* The CITENOVA mark: a lime C arc, a white spark and a lime dot. The same
+   shape is in favicon.svg, so the browser tab and the header match. */
+function Logo({ size = 32, invert = false }: { size?: number; invert?: boolean }) {
+  return (
+    <svg
+      className={invert ? 'logo__badge logo__badge--invert' : 'logo__badge'}
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect width="64" height="64" rx="15" fill="#080808" />
+      <path d="M45 20.5a16 16 0 1 0 0 23" fill="none" stroke="#c9ff2f" strokeWidth="7" strokeLinecap="round" />
+      <path d="M33 25.4 35.6 30.4 40.6 33 35.6 35.6 33 40.6 30.4 35.6 25.4 33 30.4 30.4z" fill="#fff" />
+      <circle cx="45.2" cy="45.6" r="2.4" fill="#c9ff2f" />
+    </svg>
+  );
+}
+
 function Nav() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
@@ -258,7 +279,7 @@ function Nav() {
             go('#top');
           }}
         >
-          <span className="logo__mark" aria-hidden="true" />
+          <Logo />
           <span className="logo__word">CITENOVA</span>
         </a>
 
@@ -406,6 +427,109 @@ function Marquee() {
         ))}
       </div>
     </div>
+  );
+}
+
+const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+
+const INDEXES = [
+  {
+    name: 'Google Scholar',
+    note: 'Profiles, h-index and citation counts',
+    glyph: (
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.4V17c0 1.6 3.1 3 7 3s7-1.4 7-3v-3.6l-7 3.7-7-3.7z" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Scopus',
+    note: 'Indexed source records',
+    glyph: (
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="10.2" {...stroke} />
+        <path d="M16 8.6a5 5 0 0 0-3.6-1.4c-1.6 0-2.8.8-2.8 2 0 1.3 1.2 1.7 2.8 2.1 1.9.5 3.6 1 3.6 2.8 0 1.5-1.5 2.6-3.8 2.6-1.6 0-3-.5-4.1-1.5" {...stroke} />
+      </svg>
+    ),
+  },
+  {
+    name: 'Crossref',
+    note: 'DOI and metadata checks',
+    glyph: (
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+        <rect x="2.5" y="9.6" width="7.4" height="4.8" rx="2.4" />
+        <rect x="14.1" y="9.6" width="7.4" height="4.8" rx="2.4" />
+        <rect x="9.6" y="2.5" width="4.8" height="7.4" rx="2.4" />
+        <rect x="9.6" y="14.1" width="4.8" height="7.4" rx="2.4" />
+        <circle cx="12" cy="12" r="1.7" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Web of Science',
+    note: 'Core collection coverage',
+    glyph: (
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="9.4" {...stroke} />
+        <ellipse cx="12" cy="12" rx="4.2" ry="9.4" {...stroke} />
+        <path d="M2.6 12h18.8M4.3 7.2h15.4M4.3 16.8h15.4" {...stroke} />
+      </svg>
+    ),
+  },
+  {
+    name: 'PubMed',
+    note: 'Biomedical indexing',
+    glyph: (
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <rect x="3.4" y="2.6" width="17.2" height="18.8" rx="3.6" {...stroke} />
+        <path d="M9 17.4V7.4h3.4a3.1 3.1 0 0 1 0 6.2H9" {...stroke} />
+      </svg>
+    ),
+  },
+  {
+    name: 'ORCID',
+    note: 'Author identity records',
+    glyph: (
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="9.6" {...stroke} />
+        <path d="M8.6 9.2v6.4M8.6 6.7v.1M12 15.6V9.2h1.9a3.2 3.2 0 0 1 0 6.4H12z" {...stroke} />
+      </svg>
+    ),
+  },
+  {
+    name: 'Citations',
+    note: '5,000+ earned, none sold',
+    glyph: (
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M9.6 5.4c-3.6 1.3-5.6 4-5.6 7.6 0 3.3 1.8 5.6 4.5 5.6 2.2 0 3.8-1.5 3.8-3.6 0-2-1.4-3.4-3.3-3.4-.4 0-.8 0-1 .1.4-1.6 1.7-3 3.5-3.8l-1.9-2.5zm9.4 0c-3.6 1.3-5.6 4-5.6 7.6 0 3.3 1.8 5.6 4.5 5.6 2.2 0 3.8-1.5 3.8-3.6 0-2-1.4-3.4-3.3-3.4-.4 0-.8 0-1 .1.4-1.6 1.7-3 3.5-3.8l-1.9-2.5z" />
+      </svg>
+    ),
+  },
+];
+
+function Indexed() {
+  return (
+    <section className="indexed" id="indexes" aria-label="Indexes and databases we verify against">
+      <div className="indexed__panel">
+        <div className="indexed__head">
+          <p className="eyebrow">
+            <span className="dot" aria-hidden="true" /> Index coverage
+          </p>
+          <p className="indexed__note">
+            We check every reference against the records below. The fee buys the work, never the citation.
+          </p>
+        </div>
+        <ul className="indexed__grid">
+          {INDEXES.map((item) => (
+            <li key={item.name} className="indexed__item">
+              <span className="indexed__glyph">{item.glyph}</span>
+              <span className="indexed__name">{item.name}</span>
+              <small>{item.note}</small>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -988,7 +1112,10 @@ function Footer() {
     <footer className="footer">
       <div className="footer__top">
         <div className="footer__brand">
-          <span className="logo__word">CITENOVA</span>
+          <span className="logo__lockup">
+            <Logo size={30} invert />
+            <span className="logo__word">CITENOVA</span>
+          </span>
           <p>Advancing Research. Amplifying Citations.</p>
           <div className="footer__socials">
             {SOCIALS.map((s) => (
@@ -1072,6 +1199,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Marquee />
+        <Indexed />
         <About />
         <Services />
         <Integrity />
